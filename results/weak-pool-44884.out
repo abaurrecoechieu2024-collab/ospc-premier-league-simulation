@@ -1,0 +1,80 @@
+job=44884 node=fortran cpus=64 nproc=1
+seasons per worker=312500 workers=[1 2 4 8 16 32] repeats=5 revision=eba8fcb
+....................................                                                                                                                                                                                                  [100%]
+============================================================================================================= warnings summary ==============================================================================================================
+tests/test_pool.py: 15 warnings
+  /data/software/envs/ospc/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=33037) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+36 passed, 15 warnings in 0.81s
+Running workers=1, seasons=312500, repetition=1
+  wall 19.63 s, simulation 19.27 s, outside the parallel part 0.36 s (1.8%)
+Running workers=2, seasons=625000, repetition=1
+  wall 22.52 s, simulation 22.16 s, outside the parallel part 0.36 s (1.6%)
+Running workers=4, seasons=1250000, repetition=1
+  wall 24.28 s, simulation 23.92 s, outside the parallel part 0.36 s (1.5%)
+Running workers=8, seasons=2500000, repetition=1
+  wall 23.63 s, simulation 23.25 s, outside the parallel part 0.38 s (1.6%)
+Running workers=16, seasons=5000000, repetition=1
+  wall 21.01 s, simulation 20.59 s, outside the parallel part 0.42 s (2.0%)
+Running workers=32, seasons=10000000, repetition=1
+  wall 24.12 s, simulation 23.58 s, outside the parallel part 0.54 s (2.2%)
+Running workers=1, seasons=312500, repetition=2
+  wall 20.13 s, simulation 19.76 s, outside the parallel part 0.37 s (1.8%)
+Running workers=2, seasons=625000, repetition=2
+  wall 20.58 s, simulation 20.18 s, outside the parallel part 0.41 s (2.0%)
+Running workers=4, seasons=1250000, repetition=2
+  wall 20.75 s, simulation 20.39 s, outside the parallel part 0.36 s (1.7%)
+Running workers=8, seasons=2500000, repetition=2
+  wall 20.04 s, simulation 19.65 s, outside the parallel part 0.39 s (1.9%)
+Running workers=16, seasons=5000000, repetition=2
+  wall 20.24 s, simulation 19.84 s, outside the parallel part 0.40 s (2.0%)
+Running workers=32, seasons=10000000, repetition=2
+  wall 24.02 s, simulation 23.57 s, outside the parallel part 0.45 s (1.9%)
+Running workers=1, seasons=312500, repetition=3
+  wall 20.11 s, simulation 19.74 s, outside the parallel part 0.37 s (1.9%)
+Running workers=2, seasons=625000, repetition=3
+  wall 19.65 s, simulation 19.29 s, outside the parallel part 0.36 s (1.8%)
+Running workers=4, seasons=1250000, repetition=3
+  wall 19.90 s, simulation 19.54 s, outside the parallel part 0.36 s (1.8%)
+Running workers=8, seasons=2500000, repetition=3
+  wall 19.83 s, simulation 19.46 s, outside the parallel part 0.37 s (1.9%)
+Running workers=16, seasons=5000000, repetition=3
+  wall 22.53 s, simulation 22.12 s, outside the parallel part 0.41 s (1.8%)
+Running workers=32, seasons=10000000, repetition=3
+  wall 24.13 s, simulation 23.68 s, outside the parallel part 0.45 s (1.9%)
+Running workers=1, seasons=312500, repetition=4
+  wall 19.60 s, simulation 19.24 s, outside the parallel part 0.35 s (1.8%)
+Running workers=2, seasons=625000, repetition=4
+  wall 21.12 s, simulation 20.75 s, outside the parallel part 0.37 s (1.7%)
+Running workers=4, seasons=1250000, repetition=4
+  wall 19.95 s, simulation 19.52 s, outside the parallel part 0.44 s (2.2%)
+Running workers=8, seasons=2500000, repetition=4
+  wall 21.98 s, simulation 21.62 s, outside the parallel part 0.37 s (1.7%)
+Running workers=16, seasons=5000000, repetition=4
+  wall 23.40 s, simulation 23.00 s, outside the parallel part 0.41 s (1.7%)
+Running workers=32, seasons=10000000, repetition=4
+  wall 24.13 s, simulation 23.68 s, outside the parallel part 0.45 s (1.9%)
+Running workers=1, seasons=312500, repetition=5
+  wall 19.84 s, simulation 19.48 s, outside the parallel part 0.36 s (1.8%)
+Running workers=2, seasons=625000, repetition=5
+  wall 23.94 s, simulation 22.57 s, outside the parallel part 1.37 s (5.7%)
+Running workers=4, seasons=1250000, repetition=5
+  wall 19.88 s, simulation 19.50 s, outside the parallel part 0.38 s (1.9%)
+Running workers=8, seasons=2500000, repetition=5
+  wall 20.86 s, simulation 20.48 s, outside the parallel part 0.38 s (1.8%)
+Running workers=16, seasons=5000000, repetition=5
+  wall 22.46 s, simulation 22.05 s, outside the parallel part 0.41 s (1.8%)
+Running workers=32, seasons=10000000, repetition=5
+  wall 24.85 s, simulation 24.40 s, outside the parallel part 0.44 s (1.8%)
+          seasons  runs  elapsed_median  simulation_median  weak_efficiency_total  weak_efficiency_simulation  pool_startup_median  outside_parallel_median  outside_parallel_percent_median
+workers                                                                                                                                                                                     
+1          312500     5          19.841             19.483                  1.000                       1.000                0.004                    0.359                            1.827
+2          625000     5          21.117             20.751                  0.940                       0.939                0.005                    0.366                            1.831
+4         1250000     5          19.955             19.537                  0.994                       0.997                0.007                    0.364                            1.824
+8         2500000     5          20.856             20.477                  0.951                       0.951                0.011                    0.378                            1.814
+16        5000000     5          22.456             22.047                  0.884                       0.884                0.019                    0.408                            1.822
+32       10000000     5          24.128             23.679                  0.822                       0.823                0.037                    0.450                            1.863
+Plot: results/plots/weak_scaling.png
+Done. Raw rows: results/weak_pool/job-44884/weak.csv
