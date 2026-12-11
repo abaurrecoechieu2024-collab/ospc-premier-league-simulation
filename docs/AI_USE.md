@@ -29,3 +29,9 @@ Record future AI assistance, verification, and corrections as the project develo
 - Prompts: Asked for step-by-step help analyzing Premier League simulation performance, comparing sequential and parallel execution, interpreting profiling results, and correcting the notebook.
 - Verification: Checked the results using Slurm job 30371 data, reviewed profiling from job 30261, and verified the notebook outputs.
 - Human review: Reviewed the analysis and corrected the explanations based on group feedback.
+
+## 11 Dec 2026 - Weak scaling (Anarella Furoiani)
+- Tool: Claude 
+- Assistance: helped write and proposed draft options for weak_pool.sbatch and weak_summary.py which were adjusted and reviewed by me alongside Claude's suggestions
+- I chose the experiment settings with the group plan (312,500 seasons per worker, 1–32 workers, 5 repeats), ran the jobs, reviewed the scripts and interpreted. 
+
