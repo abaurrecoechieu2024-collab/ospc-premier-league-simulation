@@ -22,8 +22,14 @@ From the repository root, with the course Python (on the cluster:
 ```bash
 pytest -q
 python -m src.baseline --as-of 2026-11-14 --seasons 1000 --output results/my-first-run
+python -m src.time_goal_generation --as-of 2026-11-14 --seasons 20000
 python -m src.pool --as-of 2026-11-14 --seasons 1000 --workers 4 --output results/my-pool-run
 ```
+
+`src.time_goal_generation` reports cumulative time for generating each batch's
+goals and tie-break values separately from processing seasons with the baseline
+Python loops. It uses the same prepared simulation inputs and deterministic batch
+seeds; loading and fitting times are reported separately.
 
 Use a **new output folder** for every run. Each run writes:
 - `probabilities.csv`: title, top 4, top 6 and relegation probability per team.

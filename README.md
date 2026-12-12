@@ -65,6 +65,14 @@ Suggested preparation:
 ## Running the project
 The baseline has been tested locally and on the cluster (see `results/characterize/`).
 
+To compare random goal and tie-break generation with baseline Python-loop
+processing, run `src/time_goal_generation.py`. It measures each stage separately
+with `time.perf_counter()`; it does not use a profiler:
+
+```bash
+python -m src.time_goal_generation --as-of 2026-11-14 --seasons 20000
+```
+
 The final README must document installation, data preparation, correctness checks, command-line runs with workload/worker parameters, cluster submission, and plot generation. Include a small configuration that completes in under five minutes and verify the full pipeline from a fresh clone on the cluster.
 
 ## Measurement rules from the course

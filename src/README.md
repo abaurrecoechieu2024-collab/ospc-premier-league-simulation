@@ -8,6 +8,7 @@
 | `table.py` | League-table rules and tie-breaker |
 | `simulate.py` | Expected goals, batch seeds, one batch of seasons |
 | `baseline.py` | Sequential version: runs all batches in one process |
+| `time_goal_generation.py` | Compares batch goal generation with Python-loop processing |
 | `pool.py` | Process-pool version: one batch per task |
 | `array_task.py`, `merge_array.py` | Slurm job-array version and the script that adds up the counts |
 | `profile_lines.py` | Line-by-line profile of `simulate_batch` |
