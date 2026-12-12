@@ -1,93 +1,157 @@
 # Premier League Season Simulation
-## Group 6 — Operating Systems and Parallel Computing
+**Group 6, Operating Systems and Parallel Computing (IE University, 2026)**
+Ana Beatriz Aurrecoechea, Isabella Lizarraga, Armando Hernandez, Theodor-Gabriel David, David Hyeon, Anarella Furoiani.
 
-**Status:** Sequential baseline, final model (backtested), process pool and job arrays are done; all versions give identical counts (36 tests). Cluster results: baseline is CPU-bound (job 29781); the process pool reaches a 24.4× speedup on 32 workers (job 30371, plot in `results/plots/strong_scaling.png`). Next: vectorized version, full-size job arrays, weak scaling.
+## What this project does
+We estimate, for every team in the 2026/27 Premier League, the probability of winning the
+title, finishing in the top 4, finishing in the top 6, and being relegated.
 
-**Start here:** [Run and understand the baseline](docs/BASELINE_GUIDE.md).
+1. **Fit team strengths** from real results (football-data.co.uk, see [data/README.md](data/README.md)):
+   Premier League 2023/24 to 2025/26 plus the 2026/27 games played up to the frozen
+   snapshot of **14 November 2026** (100 played, 280 left). A season *k* years back weighs 0.5^k.
+2. **Monte Carlo:** simulate the 280 remaining matches many times. Goals are Poisson with
+   expected goals = league average × attack × opponent defence. Teams are ranked by points,
+   goal difference, goals scored, then a seeded random draw.
+3. **Count** how often each team finishes in each position (a 20 × 20 table) and turn the
+   counts into probabilities.
 
-## Our question
-What is each Premier League team's probability of winning the league, qualifying for European competitions, or being relegated?
+The number of simulated seasons (`--seasons`) is the workload size. Seasons are split into
+fixed batches (default 1,000), each with its own `SeedSequence.spawn` random stream, so
+**every version produces exactly the same `counts.csv`** whatever the number of workers or
+the order in which batches finish.
 
-We will use real match results to estimate team strengths, simulate many possible season outcomes, and compare ways to compute the same answers faster. The number of simulated seasons is the adjustable workload size.
+## Versions
+| Version | Code | How it runs | Cluster script |
+|---|---|---|---|
+| Sequential baseline | `src/baseline.py` | all batches one after another in one process | `slurm/baseline.sbatch` |
+| Process pool | `src/pool.py` | one batch per task on `--workers` processes; counts are added up | `slurm/strong_pool.sbatch` |
+| Slurm job arrays (our additional technique) | `src/array_task.py`, `src/merge_array.py` | each array task simulates its own contiguous block of batches; a merge step adds the counts and checks them against the baseline | `slurm/array_test.sbatch` |
 
-## Data
-Source: [Football-Data.co.uk — England](https://www.football-data.co.uk/englandm.php), using the Premier League CSV links.
+Shared code: `src/data.py` (load CSVs), `src/fixtures.py` (table and remaining fixtures),
+`src/strengths.py` (fit strengths), `src/simulate.py` (expected goals, batch seeds, one
+batch), `src/table.py` (ranking rules). How a run flows through these files, and what each
+timing column means, is in [docs/BASELINE_GUIDE.md](docs/BASELINE_GUIDE.md). Model choice
+and backtests: [docs/VALIDATION.md](docs/VALIDATION.md). Ideas beyond the course:
+[docs/BEYOND_THE_COURSE.md](docs/BEYOND_THE_COURSE.md).
 
-The exact historical seasons and download cutoff still need group agreement. If we adopt the teacher's suggestion to simulate only remaining matches, we also need current-season results and a complete list of remaining fixtures. Do not assume the results CSV contains all future fixtures.
+## Setup
+**On the course cluster** (no installation needed). Never run code on the login node: use
+the terminal of your JupyterLab session (File → New → Terminal) or a batch job.
 
-Record chosen files and their provenance in [data/README.md](data/README.md). Keep a fixed dated input snapshot for comparisons.
+```bash
+git clone https://github.com/abaurrecoechieu2024-collab/ospc-premier-league-simulation.git
+cd ospc-premier-league-simulation
+export PATH=/data/software/envs/ospc/bin:$PATH   # course Python 3.12 environment
+```
 
-## Planned implementations
-1. **Sequential baseline:** simulate seasons one after another; verify correctness before optimizing.
-2. **Process pool:** distribute fixed batches of seasons across workers and combine their counts.
-3. **NumPy vectorization:** calculate match outcomes in batches, controlling memory use. Vectorization does not automatically imply multicore execution.
-4. **Slurm job arrays:** the additional technique assigned by the instructor, replacing the proposal's Numba plan. Each task handles a block of seasons.
+Every script in `slurm/` sets this `PATH` itself. Submit every job **from the repository
+root**. The course environment already has everything we use (NumPy, pandas, pytest,
+matplotlib, line_profiler); we add no packages.
 
-## Decisions (agreed)
-- [x] Training: Premier League 2023/24–2025/26 + played 2026/27 games; a season k years back counts 0.5^k. Chosen with a weekly backtest on 2024/25 and 2025/26 (see docs/VALIDATION.md). The Championship conversion for promoted teams was tested and is off by default (`--championship`).
-- [x] Simulate only the remaining 2026/27 matches from a frozen snapshot (14 November 2026: 100 played, 280 left).
-- [x] Goals: Poisson with expected goals = league average × attack × opponent defence.
-- [x] Ranking: points → goal difference → goals scored → seeded random draw (documented simplification).
-- [x] Outcomes: title, top 4, top 6, relegation (bottom 3), all from 20 × 20 position counts.
-- [x] Fixed batches (default 1,000 seasons), one `SeedSequence.spawn` stream each; every batch draws all its goals first, then its tie-break numbers. All versions must give exactly the same counts.
-- [x] Additional technique: Slurm job arrays.
-- [ ] Task owners and internal deadlines (see the team plan).
+**On a laptop:** Python 3.12 or newer with `numpy`, `pandas` and `pytest` (plus
+`matplotlib` for the notebook and `line_profiler` for `src/profile_lines.py`). The data is
+in the repository (`data/raw/`), so no download is needed.
 
-New ideas that were not covered in class are explained in [docs/BEYOND_THE_COURSE.md](docs/BEYOND_THE_COURSE.md).
+## Quick test (under 5 minutes)
+Runs the 36 tests, then 20,000 seasons with the baseline, the pool (4 workers) and the four
+job-array tasks, and checks that all three give identical counts. It takes about 10 seconds
+of computing.
 
-For reproducibility, the teacher recommends independent random streams per fixed batch using `SeedSequence.spawn`. Assign streams to batch IDs rather than worker identities so worker count and completion order do not change inputs. For NumPy, agree early whether to reuse identical generated goals or compare probabilities statistically with a justified tolerance.
+```bash
+sbatch slurm/quick_test.sbatch        # prints the job ID
+squeue -u $USER                       # wait until it is no longer listed
+cat quick-test-<jobid>.out            # must end with "QUICK TEST PASSED"
+```
 
-## Tuesday 17 November 2026: progress review
-The formal requirement is a brief in-class progress presentation, **including a first scaling plot**, and discussion of current problems. It is not graded.
+The same steps by hand, in the JupyterLab terminal (the session has 2 CPUs, so use
+`--workers 2`):
 
-Suggested preparation:
-- [ ] Agree the decisions above and task owners.
-- [ ] Build a small, correct sequential baseline.
-- [ ] Add repeatable correctness checks, including a hand-verifiable example.
-- [ ] Profile the baseline to see where time goes; time strength estimation separately.
-- [ ] Implement an initial process-pool version.
-- [ ] Measure a fixed workload with 1, 2, and 4 workers, plus the sequential baseline.
-- [ ] Run measurements as cluster batch jobs, with at least five repetitions per configuration.
-- [ ] Save raw timings and plot median running time against worker count, with spread.
-- [ ] Prepare an explanation of progress, limitations, problems, and next steps.
+```bash
+python -m pytest -q
+python -m src.baseline --as-of 2026-11-14 --seasons 20000 --output tmp/quick/baseline
+python -m src.pool --as-of 2026-11-14 --seasons 20000 --workers 2 --output tmp/quick/pool
+for t in 0 1 2 3; do
+  python -m src.array_task --as-of 2026-11-14 --seasons 20000 --task-id $t --n-tasks 4 --output tmp/quick/array
+done
+python -m src.merge_array --folder tmp/quick/array --baseline tmp/quick/baseline/counts.csv
+cmp tmp/quick/baseline/counts.csv tmp/quick/pool/counts.csv && echo "pool EQUAL"
+```
+
+`tmp/` is ignored by Git. Use a new `--output` folder for every run.
+
+## Running the experiments
+**Command-line options** (`src.baseline` and `src.pool`): `--as-of` (snapshot date,
+required), `--seasons` (workload, required), `--output` (new folder, required),
+`--workers` (pool only, required, at most the Slurm CPUs of the job), `--batch-size`
+(default 1000), `--seed` (default 2026), `--repetition` (label written to `timing.csv`),
+`--decay` (default 0.5), `--championship` (off by default). `src.array_task` takes
+`--as-of`, `--seasons`, `--batch-size`, `--seed`, `--output`, and reads its task number
+from Slurm (or `--task-id`/`--n-tasks` by hand).
+
+Each run writes `probabilities.csv`, `counts.csv`, `current_table.csv` and `timing.csv`
+(one row: timings, workers, seasons, node, Slurm job ID, date, node load). Pool runs also
+write `batch_timings.csv` (one row per batch: worker PID, batch time, completion time).
+
+| Experiment | Command (from the repository root) | Resources, time | Output |
+|---|---|---|---|
+| Quick test | `sbatch slurm/quick_test.sbatch` | 4 CPUs, under 1 min | `quick-test-<jobid>.out`, `tmp/quick-<jobid>/` |
+| Baseline, 5 repetitions | `sbatch slurm/baseline.sbatch` (10,000 seasons) or `SEASONS=200000 sbatch slurm/baseline.sbatch` | 2 CPUs | `baseline-<jobid>.out`, `results/baseline/job-<jobid>/` |
+| Baseline, resource use | `sbatch slurm/characterize.sbatch` (1,000,000 seasons, `/usr/bin/time -v`) | 2 CPUs, ~1 min | `results/characterize/` |
+| Profile | `sbatch slurm/profile.sbatch` (cProfile + line_profiler) | 2 CPUs | `results/profile/job-<jobid>/` |
+| Strong scaling: baseline (1 worker) and pool (2–64 workers), 5 repetitions each, all in one job | `sbatch slurm/strong_pool.sbatch` (10,000,000 seasons; runs the tests first) | **64 CPUs (the whole account limit)**, ~2 h | `results/strong-pool-<jobid>.out`, `results/strong_pool/job-<jobid>/scaling.csv` |
+| Job array, 4 tasks | `sbatch slurm/array_test.sbatch` (100,000 seasons; `SEASONS=...` to change) | 4 jobs × 2 CPUs | `results/array/array-<jobid>_<task>.out`, `results/array/job-<jobid>/` |
+
+After a job array finishes, merge its counts and compare them with a baseline run **of the
+same `--seasons`** (exits with an error if they differ):
+
+```bash
+python -m src.baseline --as-of 2026-11-14 --seasons 100000 --output tmp/base-100k   # or reuse results/array/baseline-100k
+python -m src.merge_array --folder results/array/job-<jobid> --baseline tmp/base-100k/counts.csv
+```
+
+Check a finished job with `sacct -j <jobid> --format=JobID,Elapsed,TotalCPU,AllocCPUS,MaxRSS,State`.
+
+**Cluster limits (per account, shared by the whole group):** 64 CPUs, 4 running jobs and
+8 submitted jobs; each array task counts as one job. Slurm counts both hardware threads,
+so 64 CPUs = 32 physical cores. Before a scaling job, check `squeue -u $USER`, tell the
+group, and stop your JupyterLab session (File → Hub Control Panel → Stop My Server): it
+also uses 2 CPUs of the account.
+
+## Results so far
+Strong scaling, 10,000,000 seasons, Slurm job 45004 (node `julia`), median of 5 repetitions.
+All 35 runs produced the same `counts.csv`.
+
+| Workers | 1 (baseline) | 2 | 4 | 8 | 16 | 32 | 64 |
+|---|---|---|---|---|---|---|---|
+| Median time (s) | 697.5 | 352.8 | 176.2 | 88.6 | 47.1 | 28.1 | 21.4 |
+| Speedup | 1.0 | 2.0 | 4.0 | 7.9 | 14.8 | 24.8 | 32.6 |
+| Efficiency | 100% | 99% | 99% | 98% | 92% | 78% | 51% |
+
+Raw data: `results/strong_pool/job-45004/` (`scaling.csv`, per-batch timings in
+`batch_analysis.csv`, `batch_summary.csv`). Earlier 2,000,000-season run: job 30371
+(`results/strong_pool/job-30371/`), analysed in `notebooks/scaling.ipynb`, which also draws
+`results/plots/strong_scaling.png` (open it with the OSPC kernel from the `notebooks/`
+folder and run all cells; change the CSV path in the first cell to plot another job).
+Job arrays at 100,000 seasons (job 30256) give counts identical to the baseline
+(`results/array/job-30256/`). Profiling: `results/profile/job-30261/`.
 
 ## Repository layout
-| Folder | Intended contents |
+| Folder | Contents |
 |---|---|
-| `src/` | Shared Python modules and simulation implementations |
-| `tests/` | Automated correctness and equivalence checks |
-| `data/` | Dataset documentation and agreed small input snapshots |
-| `slurm/` | Cluster batch scripts for every experiment |
-| `results/` | Raw timing CSVs and generated plots |
-| `notebooks/` | Analysis and plotting from recorded results |
-| `docs/` | Decisions, task allocation, and AI-use record |
+| `src/` | simulation code (table of files in [src/README.md](src/README.md)) |
+| `tests/` | correctness tests: hand-checked matches and tables, tie-breaks, baseline = pool = arrays |
+| `data/` | frozen input CSVs and their provenance ([data/README.md](data/README.md), `snapshot_manifest.json`) |
+| `slurm/` | one batch script per experiment |
+| `results/` | raw outputs of cluster jobs, by experiment and Slurm job ID, and plots |
+| `notebooks/` | analysis and plots from saved results |
+| `docs/` | baseline guide, validation, beyond-the-course notes, AI-use record |
+| `members/` | each member's log of experiments and measurements |
 
-## Running the project
-The baseline has been tested locally and on the cluster (see `results/characterize/`).
-
-The final README must document installation, data preparation, correctness checks, command-line runs with workload/worker parameters, cluster submission, and plot generation. Include a small configuration that completes in under five minutes and verify the full pipeline from a fresh clone on the cluster.
-
-## Measurement rules from the course
-- Full-size sequential workload: at least 10 minutes on one core (or the alternative larger-than-job-memory condition).
-- Obtain report measurements on the cluster via `sbatch`, not notebook sessions.
-- Repeat each configuration at least five times; report median and spread.
-- Time computation separately from input/output; time strength estimation separately.
-- Record version, workers, workload size, repetition, elapsed time, node, Slurm job ID, date, and node load.
-- Eventually measure strong scaling, weak scaling, at least one overhead, and analyze the serial fraction.
-- Limits: up to 64 Slurm CPUs (32 physical cores), 4 running jobs and 8 submitted jobs. Each array task counts toward job limits. The teacher suggested small arrays such as `--array=0-7%4`; coordinate other submissions too.
-
-## Deadlines
-| Deliverable | Due |
-|---|---|
-| Progress review with first scaling plot | 17 November 2026, in class |
-| Experiments completed and slides uploaded | 30 November 2026, 23:59 |
-| Group presentations | 2 or 15 December 2026 |
-| Repository and report | 15 December 2026, 23:59 |
-
-## Collaboration
-Use one shared repository. Each member should make regular commits through their own account. Agree task owners in [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md), use branches for changes, and review each other's work. Share repository access with the instructor before submission. Use the team's private Blackboard conversation for instructor follow-ups.
-
-Team: Ana Beatriz Aurrecoechea, Isabella Lizarraga, Armando Hernandez, Theodor-Gabriel David, David Hyeon, and Anarella Furoiani.
+## Keeping this README correct
+The grading rule is that code which does not run from this README scores 0. **Whenever you
+change code, commands or results, update this README in the same commit** (the same rule
+is in [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for AI assistants).
 
 ## AI assistance
-Initial repository documentation and structure were prepared with OpenAI Codex on 12 November 2026 from the supplied project brief, proposal, teacher feedback, and conversation. See [docs/AI_USE.md](docs/AI_USE.md). The team must review the content and complete the acknowledgment in the syllabus-required format.
+Parts of the code and documentation were prepared with AI assistants (OpenAI Codex,
+ChatGPT, Claude). What each tool did and how it was checked: [docs/AI_USE.md](docs/AI_USE.md).
