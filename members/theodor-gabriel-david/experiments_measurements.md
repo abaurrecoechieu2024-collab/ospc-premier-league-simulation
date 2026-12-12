@@ -1,6 +1,21 @@
 # Experiments and measurements: Theodor-Gabriel David
 See `members/README.md` for the rules and the entry template. Newest entry first.
 
+### 2026-12-13: Counts check across all saved runs
+- **Question:** do all versions (baseline, pool, vectorized, job arrays) give exactly the same answer?
+- **Setup:** course container (laptop), run on the cluster results already in `results/`; each run is compared with a baseline run of the same number of seasons.
+- **Command:** `python -m src.compare_counts` (output: `results/counts_check.csv`)
+- **Result:** 78 runs found; 53 compared with a baseline of the same size, **all identical**:
+  10 baselines at 10M seasons (5 from job 45004 on `julia`, 5 from job 45119 on `fortran`),
+  35 pool runs (job 45004, 1–64 workers; job 44884, 32 workers), 5 vectorized (job 45119),
+  1 job array (job 30256, 100,000 seasons). 25 smaller weak-scaling runs have no baseline
+  of the same size. The same baseline took 630 s on `fortran` and 698 s on `julia`
+  (node load 122) but gave identical counts. 50 tests pass, including 2 that check the
+  script catches a run that differs.
+- **Conclusion:** every parallel version reproduces the baseline exactly, on both nodes,
+  because each batch has its own fixed seed. Speedups are compared only with the baseline
+  of the same job. To do: run again when the 10M job-array results are in.
+
 ### 2026-11-14: Workload characterization on the cluster (job 29781)
 - **Question:** is the baseline limited by CPU, I/O or memory?
 - **Setup:** cluster job 29781, 2 CPUs (1 core), 1,000,000 seasons, `/usr/bin/time -v` + `sacct`.
