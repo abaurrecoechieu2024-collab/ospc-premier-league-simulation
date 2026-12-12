@@ -1,0 +1,2 @@
+version,workers,seasons,batch_size,seed,repetition,loading_seconds,fitting_seconds,simulation_seconds,node_load,writing_seconds,node,slurm_job_id,date,as_of,decay,championship
+vectorized,1,10000000,1000,2026,3,0.033984639681875706,0.005375850945711136,317.05716681852937,44.32080078125,0.006002827547490597,fortran,45119,2026-12-12T21:29:24,2026-11-14,0.5,False

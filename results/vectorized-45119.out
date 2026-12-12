@@ -1,0 +1,49 @@
+Checking vectorized and baseline simulation correctness
+....................                                                                                                                     [100%]
+20 passed in 0.42s
+Running baseline, repetition=1, job=45119, node=fortran
+280 matches left; 10,000,000 seasons in 630.10 s (loading 0.090 s, fitting 0.008 s) -> results/vectorized/job-45119/baseline/repeat-1/output
+Appended baseline, repetition=1 timing to results/vectorized/job-45119/comparison.csv
+Running vectorized, repetition=1, job=45119, node=fortran
+280 matches left; 10,000,000 seasons in 314.37 s (loading 0.034 s, fitting 0.005 s) -> results/vectorized/job-45119/vectorized/repeat-1/output
+Appended vectorized, repetition=1 timing to results/vectorized/job-45119/comparison.csv
+Exact counts match for repetition 1.
+Simulation-only speedup (baseline simulation_seconds / vectorized simulation_seconds): 2.004x
+Whole-command speedup (baseline elapsed_seconds / vectorized elapsed_seconds): 2.003x
+Running baseline, repetition=2, job=45119, node=fortran
+280 matches left; 10,000,000 seasons in 632.30 s (loading 0.033 s, fitting 0.006 s) -> results/vectorized/job-45119/baseline/repeat-2/output
+Appended baseline, repetition=2 timing to results/vectorized/job-45119/comparison.csv
+Running vectorized, repetition=2, job=45119, node=fortran
+280 matches left; 10,000,000 seasons in 316.61 s (loading 0.034 s, fitting 0.005 s) -> results/vectorized/job-45119/vectorized/repeat-2/output
+Appended vectorized, repetition=2 timing to results/vectorized/job-45119/comparison.csv
+Exact counts match for repetition 2.
+Simulation-only speedup (baseline simulation_seconds / vectorized simulation_seconds): 1.997x
+Whole-command speedup (baseline elapsed_seconds / vectorized elapsed_seconds): 1.991x
+Running baseline, repetition=3, job=45119, node=fortran
+280 matches left; 10,000,000 seasons in 628.58 s (loading 0.033 s, fitting 0.006 s) -> results/vectorized/job-45119/baseline/repeat-3/output
+Appended baseline, repetition=3 timing to results/vectorized/job-45119/comparison.csv
+Running vectorized, repetition=3, job=45119, node=fortran
+280 matches left; 10,000,000 seasons in 317.06 s (loading 0.034 s, fitting 0.005 s) -> results/vectorized/job-45119/vectorized/repeat-3/output
+Appended vectorized, repetition=3 timing to results/vectorized/job-45119/comparison.csv
+Exact counts match for repetition 3.
+Simulation-only speedup (baseline simulation_seconds / vectorized simulation_seconds): 1.983x
+Whole-command speedup (baseline elapsed_seconds / vectorized elapsed_seconds): 1.981x
+Running baseline, repetition=4, job=45119, node=fortran
+280 matches left; 10,000,000 seasons in 629.69 s (loading 0.033 s, fitting 0.006 s) -> results/vectorized/job-45119/baseline/repeat-4/output
+Appended baseline, repetition=4 timing to results/vectorized/job-45119/comparison.csv
+Running vectorized, repetition=4, job=45119, node=fortran
+280 matches left; 10,000,000 seasons in 313.70 s (loading 0.034 s, fitting 0.005 s) -> results/vectorized/job-45119/vectorized/repeat-4/output
+Appended vectorized, repetition=4 timing to results/vectorized/job-45119/comparison.csv
+Exact counts match for repetition 4.
+Simulation-only speedup (baseline simulation_seconds / vectorized simulation_seconds): 2.007x
+Whole-command speedup (baseline elapsed_seconds / vectorized elapsed_seconds): 2.006x
+Running baseline, repetition=5, job=45119, node=fortran
+280 matches left; 10,000,000 seasons in 628.62 s (loading 0.034 s, fitting 0.006 s) -> results/vectorized/job-45119/baseline/repeat-5/output
+Appended baseline, repetition=5 timing to results/vectorized/job-45119/comparison.csv
+Running vectorized, repetition=5, job=45119, node=fortran
+280 matches left; 10,000,000 seasons in 314.57 s (loading 0.035 s, fitting 0.005 s) -> results/vectorized/job-45119/vectorized/repeat-5/output
+Appended vectorized, repetition=5 timing to results/vectorized/job-45119/comparison.csv
+Exact counts match for repetition 5.
+Simulation-only speedup (baseline simulation_seconds / vectorized simulation_seconds): 1.998x
+Whole-command speedup (baseline elapsed_seconds / vectorized elapsed_seconds): 1.997x
+Completed 5 baseline/vectorized pairs. Summary CSV: results/vectorized/job-45119/comparison.csv

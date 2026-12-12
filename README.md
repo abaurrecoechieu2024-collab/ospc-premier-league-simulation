@@ -1,7 +1,7 @@
 # Premier League Season Simulation
 ## Group 6 — Operating Systems and Parallel Computing
 
-**Status:** Sequential baseline, final model (backtested), process pool, job arrays, and a locally correctness-tested NumPy-vectorized version are implemented. Cluster results: baseline is CPU-bound (job 29781); the process pool reaches a 24.4× speedup on 32 workers (job 30371, plot in `results/plots/strong_scaling.png`). Next: vectorized performance measurements, full-size job arrays, and weak scaling.
+**Status:** Sequential baseline, final model (backtested), process pool, job arrays, and the NumPy-vectorized implementation are validated. Vectorization was validated locally and on HPC, achieving a 1.998x simulation speedup with exact baseline count equality in all five 10-million-season repetitions in Slurm job 45119. Other cluster results: baseline is CPU-bound (job 29781); the process pool reaches a 24.4× speedup on 32 workers (job 30371, plot in `results/plots/strong_scaling.png`). Next: full-size job-array results and weak scaling.
 
 **Start here:** [Run and understand the baseline](docs/BASELINE_GUIDE.md).
 
@@ -84,6 +84,13 @@ or `REPETITIONS=<count>` (for example,
 `SEASONS=1000000 REPETITIONS=2 sbatch slurm/vectorized.sbatch`). Per-run outputs
 and the comparison summary are saved under `results/vectorized/job-JOB_ID/`;
 Slurm output is saved as `results/vectorized-JOB_ID.out`.
+
+The full-scale HPC benchmark (job 45119) averaged 629.857 s for the baseline
+and 315.262 s for vectorized simulation: 1.998x speedup and 49.95% lower runtime,
+with exact counts matching in all five pairs. [See the benchmark details](members/david-hyeon/experiments_measurements.md#2026-12-12-numpy-vectorization-full-scale-hpc-benchmark).
+Transferred raw results: [job directory](results/vectorized/job-45119/),
+[comparison CSV](results/vectorized/job-45119/comparison.csv), and
+[Slurm output](results/vectorized-45119.out).
 
 In individual direct-timing runs, Python-loop processing accounted for 84.3% of
 the local measured simulation time and 75.9% on HPC; see [the experiment details](members/david-hyeon/experiments_measurements.md#2026-12-12-direct-timing-of-goal-generation-and-baseline-processing).
