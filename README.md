@@ -104,6 +104,7 @@ write `batch_timings.csv` (one row per batch: worker PID, batch time, completion
 | Baseline vs vectorized, 5 repetitions each, same job | `sbatch slurm/vectorized.sbatch` (10,000,000 seasons; `SEASONS=... REPETITIONS=...` to change) | 1 CPU, ~80 min | `results/vectorized-<jobid>.out`, `results/vectorized/job-<jobid>/comparison.csv` |
 | Weak scaling: 312,500 seasons per worker, 1–32 workers, 5 repetitions | `sbatch slurm/weak_pool.sbatch` (`SEASONS_PER_WORKER=2000 REPEATS=1` for a quick check) | **64 CPUs**, ~11 min | `results/weak-pool-<jobid>.out`, `results/weak_pool/job-<jobid>/weak.csv`, `weak_summary.csv` | 
 | Job array, 4 tasks | `sbatch slurm/array_test.sbatch` (100,000 seasons; `SEASONS=...` to change) | 4 jobs × 2 CPUs | `results/array/array-<jobid>_<task>.out`, `results/array/job-<jobid>/` |
+| Counts check: every run vs the baseline of the same size | `python -m src.compare_counts` (searches `results/`) | 1 CPU, a few seconds | `results/counts_check.csv`; exits with an error if any run differs |
 
 After a job array finishes, merge its counts and compare them with a baseline run **of the
 same `--seasons`** (exits with an error if they differ):
