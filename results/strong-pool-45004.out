@@ -1,0 +1,114 @@
+....................................                                                                                                                                                                [100%]
+============================================================================================ warnings summary =============================================================================================
+tests/test_pool.py: 15 warnings
+  /data/software/envs/ospc/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=1919647) is multi-threaded, use of fork() may lead to deadlocks in the child.
+    self.pid = os.fork()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+36 passed, 15 warnings in 25.88s
+Running workers=1, repetition=1, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 700.46 s (loading 0.039 s, fitting 0.007 s) -> results/strong_pool/job-45004/workers-1/repeat-1/output
+Saved 1 workers, repetition 1 to results/strong_pool/job-45004/scaling.csv
+Running workers=2, repetition=1, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 351.73 s (pool startup 0.013 s, loading 0.095 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-2/repeat-1/output
+Saved 2 workers, repetition 1 to results/strong_pool/job-45004/scaling.csv
+Running workers=4, repetition=1, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 175.77 s (pool startup 0.009 s, loading 0.040 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-4/repeat-1/output
+Saved 4 workers, repetition 1 to results/strong_pool/job-45004/scaling.csv
+Running workers=8, repetition=1, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 88.04 s (pool startup 0.014 s, loading 0.052 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-8/repeat-1/output
+Saved 8 workers, repetition 1 to results/strong_pool/job-45004/scaling.csv
+Running workers=16, repetition=1, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 46.82 s (pool startup 0.021 s, loading 0.049 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-16/repeat-1/output
+Saved 16 workers, repetition 1 to results/strong_pool/job-45004/scaling.csv
+Running workers=32, repetition=1, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 26.99 s (pool startup 0.042 s, loading 0.039 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-32/repeat-1/output
+Saved 32 workers, repetition 1 to results/strong_pool/job-45004/scaling.csv
+Running workers=64, repetition=1, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 20.42 s (pool startup 0.084 s, loading 0.055 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-64/repeat-1/output
+Saved 64 workers, repetition 1 to results/strong_pool/job-45004/scaling.csv
+Running workers=1, repetition=2, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 696.97 s (loading 0.041 s, fitting 0.007 s) -> results/strong_pool/job-45004/workers-1/repeat-2/output
+Saved 1 workers, repetition 2 to results/strong_pool/job-45004/scaling.csv
+Running workers=2, repetition=2, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 361.22 s (pool startup 0.010 s, loading 0.065 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-2/repeat-2/output
+Saved 2 workers, repetition 2 to results/strong_pool/job-45004/scaling.csv
+Running workers=4, repetition=2, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 178.72 s (pool startup 0.008 s, loading 0.039 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-4/repeat-2/output
+Saved 4 workers, repetition 2 to results/strong_pool/job-45004/scaling.csv
+Running workers=8, repetition=2, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 87.66 s (pool startup 0.015 s, loading 0.048 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-8/repeat-2/output
+Saved 8 workers, repetition 2 to results/strong_pool/job-45004/scaling.csv
+Running workers=16, repetition=2, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 47.06 s (pool startup 0.022 s, loading 0.039 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-16/repeat-2/output
+Saved 16 workers, repetition 2 to results/strong_pool/job-45004/scaling.csv
+Running workers=32, repetition=2, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 26.79 s (pool startup 0.041 s, loading 0.044 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-32/repeat-2/output
+Saved 32 workers, repetition 2 to results/strong_pool/job-45004/scaling.csv
+Running workers=64, repetition=2, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 20.53 s (pool startup 0.088 s, loading 0.057 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-64/repeat-2/output
+Saved 64 workers, repetition 2 to results/strong_pool/job-45004/scaling.csv
+Running workers=1, repetition=3, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 694.86 s (loading 0.046 s, fitting 0.007 s) -> results/strong_pool/job-45004/workers-1/repeat-3/output
+Saved 1 workers, repetition 3 to results/strong_pool/job-45004/scaling.csv
+Running workers=2, repetition=3, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 350.72 s (pool startup 0.006 s, loading 0.038 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-2/repeat-3/output
+Saved 2 workers, repetition 3 to results/strong_pool/job-45004/scaling.csv
+Running workers=4, repetition=3, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 173.34 s (pool startup 0.009 s, loading 0.039 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-4/repeat-3/output
+Saved 4 workers, repetition 3 to results/strong_pool/job-45004/scaling.csv
+Running workers=8, repetition=3, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 88.26 s (pool startup 0.014 s, loading 0.039 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-8/repeat-3/output
+Saved 8 workers, repetition 3 to results/strong_pool/job-45004/scaling.csv
+Running workers=16, repetition=3, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 46.16 s (pool startup 0.027 s, loading 0.039 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-16/repeat-3/output
+Saved 16 workers, repetition 3 to results/strong_pool/job-45004/scaling.csv
+Running workers=32, repetition=3, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 26.24 s (pool startup 0.046 s, loading 0.039 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-32/repeat-3/output
+Saved 32 workers, repetition 3 to results/strong_pool/job-45004/scaling.csv
+Running workers=64, repetition=3, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 20.23 s (pool startup 0.083 s, loading 0.040 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-64/repeat-3/output
+Saved 64 workers, repetition 3 to results/strong_pool/job-45004/scaling.csv
+Running workers=1, repetition=4, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 691.64 s (loading 0.038 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-1/repeat-4/output
+Saved 1 workers, repetition 4 to results/strong_pool/job-45004/scaling.csv
+Running workers=2, repetition=4, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 347.01 s (pool startup 0.006 s, loading 0.038 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-2/repeat-4/output
+Saved 2 workers, repetition 4 to results/strong_pool/job-45004/scaling.csv
+Running workers=4, repetition=4, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 174.25 s (pool startup 0.009 s, loading 0.039 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-4/repeat-4/output
+Saved 4 workers, repetition 4 to results/strong_pool/job-45004/scaling.csv
+Running workers=8, repetition=4, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 88.41 s (pool startup 0.012 s, loading 0.038 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-8/repeat-4/output
+Saved 8 workers, repetition 4 to results/strong_pool/job-45004/scaling.csv
+Running workers=16, repetition=4, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 45.23 s (pool startup 0.021 s, loading 0.040 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-16/repeat-4/output
+Saved 16 workers, repetition 4 to results/strong_pool/job-45004/scaling.csv
+Running workers=32, repetition=4, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 27.05 s (pool startup 0.045 s, loading 0.040 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-32/repeat-4/output
+Saved 32 workers, repetition 4 to results/strong_pool/job-45004/scaling.csv
+Running workers=64, repetition=4, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 20.23 s (pool startup 0.080 s, loading 0.038 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-64/repeat-4/output
+Saved 64 workers, repetition 4 to results/strong_pool/job-45004/scaling.csv
+Running workers=1, repetition=5, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 698.23 s (loading 0.039 s, fitting 0.007 s) -> results/strong_pool/job-45004/workers-1/repeat-5/output
+Saved 1 workers, repetition 5 to results/strong_pool/job-45004/scaling.csv
+Running workers=2, repetition=5, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 349.06 s (pool startup 0.006 s, loading 0.041 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-2/repeat-5/output
+Saved 2 workers, repetition 5 to results/strong_pool/job-45004/scaling.csv
+Running workers=4, repetition=5, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 174.80 s (pool startup 0.009 s, loading 0.039 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-4/repeat-5/output
+Saved 4 workers, repetition 5 to results/strong_pool/job-45004/scaling.csv
+Running workers=8, repetition=5, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 87.68 s (pool startup 0.013 s, loading 0.044 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-8/repeat-5/output
+Saved 8 workers, repetition 5 to results/strong_pool/job-45004/scaling.csv
+Running workers=16, repetition=5, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 45.60 s (pool startup 0.023 s, loading 0.040 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-16/repeat-5/output
+Saved 16 workers, repetition 5 to results/strong_pool/job-45004/scaling.csv
+Running workers=32, repetition=5, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 29.58 s (pool startup 0.041 s, loading 0.038 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-32/repeat-5/output
+Saved 32 workers, repetition 5 to results/strong_pool/job-45004/scaling.csv
+Running workers=64, repetition=5, job=45004, node=julia
+280 matches left; 10,000,000 seasons in 20.35 s (pool startup 0.079 s, loading 0.040 s, fitting 0.006 s) -> results/strong_pool/job-45004/workers-64/repeat-5/output
+Saved 64 workers, repetition 5 to results/strong_pool/job-45004/scaling.csv
+Completed 35 runs. Summary CSV: results/strong_pool/job-45004/scaling.csv

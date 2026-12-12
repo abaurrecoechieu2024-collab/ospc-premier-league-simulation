@@ -1,3 +1,25 @@
+### 2026-12-12: Full-size strong scaling (Person C)
+
+- **Question:** How does the process pool scale at 10 million seasons, and why does efficiency decrease at higher worker counts?
+- **Setup:** Snapshot 2026-11-14, seed 2026, batch size 1000, 10 million seasons per run. Sequential baseline and 2, 4, 8, 16, 32 and 64 workers, five repetitions each. Slurm job 45004, node julia, 64 CPUs, 16 GB RAM. Code revision 6a8439e.
+- **Command:** `sbatch --export=ALL,SEASONS=10000000 slurm/strong_pool.sbatch`
+- **Result:** All 35 runs completed in 2h 00m 15s. All 36 tests passed and all 35 counts files matched the baseline exactly.
+
+| Workers | Mean runtime (s) | Speedup | Efficiency |
+|---:|---:|---:|---:|
+| 1 | 697.50 | 1.00 | 100.00% |
+| 2 | 352.82 | 1.98 | 98.85% |
+| 4 | 176.23 | 3.96 | 98.95% |
+| 8 | 88.64 | 7.87 | 98.36% |
+| 16 | 47.14 | 14.80 | 92.48% |
+| 32 | 28.11 | 24.81 | 77.53% |
+| 64 | 21.42 | 32.57 | 50.89% |
+
+- **Conclusion:** Scaling is nearly ideal up to 8 workers. Mean batch duration increases from 70.3 ms at 2 workers to 86.9 ms at 32 and 128.5 ms at 64. Pool startup remains small (0.083 s at 64 workers). The estimated mean tail gap increases from 20.5 ms to 62.9 ms. Batch slowdown is the main observed contributor, consistent with shared hardware resource contention. The exact hardware causes were not measured directly.
+- **Raw results:** [Scaling CSV](../../results/strong_pool/job-45004/scaling.csv)
+- **Summary:** [Strong scaling summary](../../results/strong_pool/job-45004/strong_scaling_summary.csv)
+- **Batch measurements:** [Batch summary](../../results/strong_pool/job-45004/batch_summary.csv)
+
 # Experiments and measurements: Armando Hernandez
 
 See `members/README.md` for the rules and the entry template. Newest entry first.
