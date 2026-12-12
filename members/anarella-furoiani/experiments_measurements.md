@@ -2,6 +2,24 @@
 
 See `members/README.md` for the rules and the entry template. Newest entry first.
 
+### 2026-12-11: Weak scaling of the process pool + overhead measured directly
+- **Question:** if every worker gets the same amount of work, does the run time stay flat as we add workers? How much time is spent outside the parallel part?
+- **Setup:** snapshot 2026-11-14, 312,500 seasons per worker (1 worker = 312,500 … 32 workers = 10,000,000), batch size 1000, seed 2026, `OMP_NUM_THREADS=1`, 64 CPUs (32 physical cores), 5 repetitions per worker count (repetitions as the outer loop). Cluster job **44884** on fortran. Quick test first: job 44879 (2,000 seasons per worker).
+- **Command:** `sbatch slurm/weak_pool.sbatch`, summary with `python -m src.weak_summary results/weak_pool/job-44884/weak.csv`
+- **Result (medians of 5 runs):**
+
+  | Workers | Seasons | Total time | Weak efficiency | Outside the parallel part |
+  |---|---|---|---|---|
+  | 1 | 312,500 | 19.84 s | 1.00 | 0.36 s (1.8%) |
+  | 2 | 625,000 | 21.12 s | 0.94 | 0.37 s (1.8%) |
+  | 4 | 1,250,000 | 19.96 s | 0.99 | 0.36 s (1.8%) |
+  | 8 | 2,500,000 | 20.86 s | 0.95 | 0.38 s (1.8%) |
+  | 16 | 5,000,000 | 22.46 s | 0.88 | 0.41 s (1.8%) |
+  | 32 | 10,000,000 | 24.13 s | 0.82 | 0.45 s (1.9%) |
+
+  Pool start-up grows from 0.004 s to 0.037 s. Outside the parallel part = Python start + loading + fitting + pool start-up + writing. At 32 workers the 5 runs are between 24.0 and 24.9 s. One outlier: workers=2, repetition 5 spent 1.37 s outside the parallel part instead of ~0.37 s (5.7%), most likely a one-off delay on the node when Python started; it is kept in the CSV and does not change the medians. Files: `results/weak_pool/job-44884/`, plot `results/plots/weak_scaling.png`.
+- **Conclusion:** weak scaling is almost flat up to 8 workers (efficiency ≥ 0.95) and drops to 0.82 at 32 workers (+22% time). The overhead does not explain it: it stays at ~0.4 s (1.8%) at every size. The loss is inside the simulation (simulation-only efficiency also 0.82), so each worker computes more slowly when many cores are busy, probably because cores share caches and memory bandwidth and the clock frequency drops under full load. This matches the 0.84 simulation efficiency of the strong-scaling run (job 30371) at 32 workers.
+
 ### 2026-11-15: Slurm job-array test (additional technique)
 - **Question:** do 4 Slurm array tasks, each simulating its own block of batches, reproduce the baseline counts exactly? How much does the scheduler cost?
 - **Setup:** snapshot 2026-11-14, 100,000 seasons, batch size 1000, seed 2026; `--array=0-3%4`, 2 CPUs (1 core) per task, `OMP_NUM_THREADS=1`. Cluster job **30256**, all 4 tasks on haskell. Reference baseline (100,000 seasons) run in the JupyterLab session, used only for the equality check.

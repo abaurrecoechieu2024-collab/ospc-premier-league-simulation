@@ -25,6 +25,7 @@ the order in which batches finish.
 |---|---|---|---|
 | Sequential baseline | `src/baseline.py` | all batches one after another in one process | `slurm/baseline.sbatch` |
 | Process pool | `src/pool.py` | one batch per task on `--workers` processes; counts are added up | `slurm/strong_pool.sbatch` |
+| NumPy vectorization (second approach, inside one core) | `src/vectorized.py` | same batches and seeds as the baseline; the match results and table updates of a whole batch are done with NumPy arrays instead of a Python loop | `slurm/vectorized.sbatch` |
 | Slurm job arrays (our additional technique) | `src/array_task.py`, `src/merge_array.py` | each array task simulates its own contiguous block of batches; a merge step adds the counts and checks them against the baseline | `slurm/array_test.sbatch` |
 
 Shared code: `src/data.py` (load CSVs), `src/fixtures.py` (table and remaining fixtures),
@@ -99,6 +100,9 @@ write `batch_timings.csv` (one row per batch: worker PID, batch time, completion
 | Baseline, resource use | `sbatch slurm/characterize.sbatch` (1,000,000 seasons, `/usr/bin/time -v`) | 2 CPUs, ~1 min | `results/characterize/` |
 | Profile | `sbatch slurm/profile.sbatch` (cProfile + line_profiler) | 2 CPUs | `results/profile/job-<jobid>/` |
 | Strong scaling: baseline (1 worker) and pool (2–64 workers), 5 repetitions each, all in one job | `sbatch slurm/strong_pool.sbatch` (10,000,000 seasons; runs the tests first) | **64 CPUs (the whole account limit)**, ~2 h | `results/strong-pool-<jobid>.out`, `results/strong_pool/job-<jobid>/scaling.csv` |
+| Direct timing: goal generation vs Python loop (no profiler) | `python -m src.time_goal_generation --as-of 2026-11-14 --seasons 20000` | 1 CPU, a few seconds | printed in the terminal |
+| Baseline vs vectorized, 5 repetitions each, same job | `sbatch slurm/vectorized.sbatch` (10,000,000 seasons; `SEASONS=... REPETITIONS=...` to change) | 1 CPU, ~80 min | `results/vectorized-<jobid>.out`, `results/vectorized/job-<jobid>/comparison.csv` |
+| Weak scaling: 312,500 seasons per worker, 1–32 workers, 5 repetitions | `sbatch slurm/weak_pool.sbatch` (`SEASONS_PER_WORKER=2000 REPEATS=1` for a quick check) | **64 CPUs**, ~11 min | `results/weak-pool-<jobid>.out`, `results/weak_pool/job-<jobid>/weak.csv`, `weak_summary.csv` | 
 | Job array, 4 tasks | `sbatch slurm/array_test.sbatch` (100,000 seasons; `SEASONS=...` to change) | 4 jobs × 2 CPUs | `results/array/array-<jobid>_<task>.out`, `results/array/job-<jobid>/` |
 
 After a job array finishes, merge its counts and compare them with a baseline run **of the
@@ -134,6 +138,21 @@ Raw data: `results/strong_pool/job-45004/` (`scaling.csv`, per-batch timings in
 folder and run all cells; change the CSV path in the first cell to plot another job).
 Job arrays at 100,000 seasons (job 30256) give counts identical to the baseline
 (`results/array/job-30256/`). Profiling: `results/profile/job-30261/`.
+
+Weak scaling, 312,500 seasons per worker, Slurm job 44884 (node `fortran`), median of 5 repetitions.
+Time outside the parallel part (Python start, loading, writing, pool start-up) stays at about 1.8%.
+
+| Workers (seasons) | 1 (312,500) | 2 | 4 | 8 | 16 | 32 (10,000,000) |
+|---|---|---|---|---|---|---|
+| Median time (s) | 19.8 | 21.1 | 20.0 | 20.9 | 22.5 | 24.1 |
+| Weak efficiency | 100% | 94% | 99% | 95% | 88% | 82% |
+
+Raw data: `results/weak_pool/job-44884/` (`weak.csv`, `weak_summary.csv`), plot `results/plots/weak_scaling.png`.
+
+Vectorized vs baseline, 10,000,000 seasons, Slurm job 45119 (node `fortran`), 5 pairs in one job:
+baseline 629.9 s, vectorized 315.3 s, so a **2.0× speedup on one core**, with identical counts in all 5 pairs.
+Direct timing (no profiler): goal generation is about 23% of the simulation time and the Python loop about 77%.
+Raw data: `results/vectorized/job-45119/comparison.csv`; details in `members/david-hyeon/experiments_measurements.md`.
 
 ## Repository layout
 | Folder | Contents |

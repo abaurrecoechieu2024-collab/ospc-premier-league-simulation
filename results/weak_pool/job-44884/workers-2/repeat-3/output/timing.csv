@@ -1,0 +1,2 @@
+version,workers,seasons,batch_size,seed,repetition,loading_seconds,fitting_seconds,pool_startup_seconds,simulation_seconds,node_load,writing_seconds,node,slurm_job_id,date,as_of,decay,championship
+pool,2,625000,1000,2026,3,0.03347467351704836,0.005373821593821049,0.005235622636973858,19.293262334540486,31.90234375,0.004495229572057724,fortran,44884,2026-12-11T23:01:51,2026-11-14,0.5,False
