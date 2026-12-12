@@ -1,7 +1,7 @@
 # Premier League Season Simulation
 ## Group 6 — Operating Systems and Parallel Computing
 
-**Status:** Sequential baseline, final model (backtested), process pool and job arrays are done; all versions give identical counts (36 tests). Cluster results: baseline is CPU-bound (job 29781); the process pool reaches a 24.4× speedup on 32 workers (job 30371, plot in `results/plots/strong_scaling.png`). Next: vectorized version, full-size job arrays, weak scaling.
+**Status:** Sequential baseline, final model (backtested), process pool, job arrays, and a locally correctness-tested NumPy-vectorized version are implemented. Cluster results: baseline is CPU-bound (job 29781); the process pool reaches a 24.4× speedup on 32 workers (job 30371, plot in `results/plots/strong_scaling.png`). Next: vectorized performance measurements, full-size job arrays, and weak scaling.
 
 **Start here:** [Run and understand the baseline](docs/BASELINE_GUIDE.md).
 
@@ -17,10 +17,10 @@ The exact historical seasons and download cutoff still need group agreement. If 
 
 Record chosen files and their provenance in [data/README.md](data/README.md). Keep a fixed dated input snapshot for comparisons.
 
-## Planned implementations
+## Simulation implementations
 1. **Sequential baseline:** simulate seasons one after another; verify correctness before optimizing.
 2. **Process pool:** distribute fixed batches of seasons across workers and combine their counts.
-3. **NumPy vectorization:** calculate match outcomes in batches, controlling memory use. Vectorization does not automatically imply multicore execution.
+3. **NumPy vectorization (`src/vectorized.py`):** calculate match outcomes for batched seasons, controlling memory use. Vectorization does not automatically imply multicore execution.
 4. **Slurm job arrays:** the additional technique assigned by the instructor, replacing the proposal's Numba plan. Each task handles a block of seasons.
 
 ## Decisions (agreed)
@@ -71,7 +71,19 @@ with `time.perf_counter()`; it does not use a profiler:
 
 ```bash
 python -m src.time_goal_generation --as-of 2026-11-14 --seasons 20000
+python -m src.vectorized --as-of 2026-11-14 --seasons 1000 --output results/vectorized-run
 ```
+
+The vectorized implementation processes one fixed batch at a time and preserves
+the baseline's random streams and exact finishing-position counts.
+
+For the full-scale baseline-versus-vectorized cluster experiment, submit
+`sbatch slurm/vectorized.sbatch` from the repository root. It defaults to
+10,000,000 seasons and five repetitions; override either with `SEASONS=<count>`
+or `REPETITIONS=<count>` (for example,
+`SEASONS=1000000 REPETITIONS=2 sbatch slurm/vectorized.sbatch`). Per-run outputs
+and the comparison summary are saved under `results/vectorized/job-JOB_ID/`;
+Slurm output is saved as `results/vectorized-JOB_ID.out`.
 
 In individual direct-timing runs, Python-loop processing accounted for 84.3% of
 the local measured simulation time and 75.9% on HPC; see [the experiment details](members/david-hyeon/experiments_measurements.md#2026-12-12-direct-timing-of-goal-generation-and-baseline-processing).
