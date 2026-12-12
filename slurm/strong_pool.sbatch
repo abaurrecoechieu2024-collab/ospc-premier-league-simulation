@@ -2,11 +2,11 @@
 #SBATCH --job-name=strong-pool
 #SBATCH --partition=cpu
 #SBATCH --cpus-per-task=64
-#SBATCH --mem=8G
-#SBATCH --time=01:00:00
+#SBATCH --mem=16G
+#SBATCH --time=03:00:00
 #SBATCH --output=results/strong-pool-%j.out
 
-# Person C: fixed-workload strong scaling (one allocation, 30 runs).
+# Person C: fixed-workload strong scaling (one allocation, 35 runs).
 # Submit from the GitHub repository root, after the pool correctness tests pass:
 #   sbatch slurm/strong_pool.sbatch
 # Optional size override after a measured one-worker calibration:
@@ -17,7 +17,7 @@ export PATH=/data/software/envs/ospc/bin:$PATH
 export OMP_NUM_THREADS=1
 export PYTHONUNBUFFERED=1
 
-SEASONS="${SEASONS:-2000000}"
+SEASONS="${SEASONS:-10000000}"
 BATCH_SIZE=1000
 SEED=2026
 AS_OF=2026-11-14
@@ -33,21 +33,29 @@ python -m pytest -q
 # Each run generates its own output/timing.csv using the existing src.baseline.write_results().
 # Append a summary row immediately after each successful run so partial results
 # survive a later timeout, failure, or cancellation.
-for WORKERS in 1 2 4 8 16 32; do
-  for REPETITION in 1 2 3 4 5; do
+for REPETITION in 1 2 3 4 5; do
+  for WORKERS in 1 2 4 8 16 32 64; do
     RUN_DIR="${RESULTS_DIR}/workers-${WORKERS}/repeat-${REPETITION}"
     mkdir -p "$RUN_DIR"
     NODE_LOAD_BEFORE="$(awk '{print $1}' /proc/loadavg)"
     START="$(date +%s.%N)"
     echo "Running workers=${WORKERS}, repetition=${REPETITION}, job=${JOB_ID}, node=${SLURMD_NODENAME:-$(hostname)}"
 
-    python -m src.pool \
+    if [ "$WORKERS" -eq 1 ]; then
+      MODULE=src.baseline
+      WORKER_ARGS=()
+    else
+      MODULE=src.pool
+      WORKER_ARGS=(--workers "$WORKERS")
+    fi
+
+    python -m "$MODULE" \
       --as-of "$AS_OF" \
       --seasons "$SEASONS" \
       --batch-size "$BATCH_SIZE" \
       --seed "$SEED" \
       --repetition "$REPETITION" \
-      --workers "$WORKERS" \
+      "${WORKER_ARGS[@]}" \
       --output "${RUN_DIR}/output" 2>&1 | tee "${RUN_DIR}/console.log"
 
     END="$(date +%s.%N)"
@@ -65,7 +73,7 @@ if len(source_rows) != 1:
     raise ValueError(f"Expected exactly one timing row in {source_path}")
 r = source_rows[0]
 prepare = float(r["loading_seconds"]) + float(r["fitting_seconds"])
-compute = float(r["pool_startup_seconds"]) + float(r["simulation_seconds"])
+compute = float(r.get("pool_startup_seconds", "0")) + float(r["simulation_seconds"])
 record = {
     "version": r["version"],
     "workers": r["workers"],
@@ -77,7 +85,7 @@ record = {
     "elapsed_seconds": wall,
     "prepare_seconds": f"{prepare:.6f}",
     "compute_seconds": f"{compute:.6f}",  # pool startup + simulation
-    "pool_startup_seconds": r["pool_startup_seconds"],
+    "pool_startup_seconds": r.get("pool_startup_seconds", "0"),
     "simulation_seconds": r["simulation_seconds"],
     "loading_seconds": r["loading_seconds"],
     "fitting_seconds": r["fitting_seconds"],
@@ -102,4 +110,4 @@ PY
   done
 done
 
-echo "Completed 30 runs. Summary CSV: ${CSV}"
+echo "Completed 35 runs. Summary CSV: ${CSV}"

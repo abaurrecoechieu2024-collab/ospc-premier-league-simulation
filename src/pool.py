@@ -32,7 +32,9 @@ def _pool_warmup():
 
 
 def _simulate_initialized_batch(n, seed_seq):
-    return simulate_batch(seed_seq, n, _pool_inputs)
+    start = perf_counter()
+    counts = simulate_batch(seed_seq, n, _pool_inputs)
+    return counts, perf_counter() - start, os.getpid()
 
 
 def _validate_workers(workers):
@@ -59,7 +61,7 @@ def _validate_workers(workers):
         )
 
 
-def run_pool(n_seasons, batch_size, seed, inputs, workers):
+def run_pool(n_seasons, batch_size, seed, inputs, workers, batch_timings=None):
     """Return counts and separate pool-startup and batch-simulation timings."""
     _validate_workers(workers)
 
@@ -96,7 +98,14 @@ def run_pool(n_seasons, batch_size, seed, inputs, workers):
                 for n, seed_seq in batches
             ]
             for future in as_completed(futures):
-                add_counts(total, future.result())
+                counts, batch_seconds, worker_pid = future.result()
+                add_counts(total, counts)
+                if batch_timings is not None:
+                    batch_timings.append({
+                        "worker_pid": worker_pid,
+                        "batch_seconds": batch_seconds,
+                        "completion_seconds": perf_counter() - start,
+                    })
             simulation_seconds = perf_counter() - start
     finally:
         ready_queue.close()
@@ -116,8 +125,10 @@ def main(argv=None):
         championship=args.championship,
     )
     node_load = os.getloadavg()[0]
+    batch_timings = []
     counts, pool_startup, simulation = run_pool(
-        args.seasons, args.batch_size, args.seed, inputs, args.workers
+        args.seasons, args.batch_size, args.seed, inputs, args.workers,
+        batch_timings=batch_timings
     )
 
     timings = {
@@ -128,6 +139,9 @@ def main(argv=None):
         "node_load": node_load,
     }
     write_results(args.output, "pool", args.workers, args, inputs, counts, timings)
+    pd.DataFrame(batch_timings).to_csv(
+        args.output / "batch_timings.csv", index=False
+    )
     print(
         f"{len(inputs['fixtures'])} matches left; {args.seasons:,} seasons in "
         f"{simulation:.2f} s (pool startup {pool_startup:.3f} s, "
