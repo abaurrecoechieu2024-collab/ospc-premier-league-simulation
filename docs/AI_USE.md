@@ -29,3 +29,8 @@ Record future AI assistance, verification, and corrections as the project develo
 - Prompts: Asked for step-by-step help analyzing Premier League simulation performance, comparing sequential and parallel execution, interpreting profiling results, and correcting the notebook.
 - Verification: Checked the results using Slurm job 30371 data, reviewed profiling from job 30261, and verified the notebook outputs.
 - Human review: Reviewed the analysis and corrected the explanations based on group feedback.
+
+## 12 December 2026 - README and agent rules (Ana Beatriz Aurrecoechea)
+- Tool: Claude (Anthropic).
+- Assistance: rewrote the root README from the code and Slurm scripts on `main`; added `slurm/quick_test.sbatch`, `AGENTS.md` and `CLAUDE.md` (rule: update the README whenever code, commands or results change); refreshed `slurm/README.md` and `results/README.md`.
+- Verification: 36 tests and the quick test (baseline, pool and array counts identical) passed locally; the fresh-clone run on the cluster is done by Ana.
