@@ -3,6 +3,7 @@ import numpy as np
 from src.baseline import add_counts, run_baseline
 from src.simulate import batch_seeds, generate_batch, simulate_batch
 from src.table import rank_teams, update_table
+from src.time_goal_generation import process_batch
 
 
 def test_hand_calculated_table():
@@ -63,3 +64,10 @@ def test_generate_batch_shapes():
     goals, tiebreak = generate_batch(np.random.SeedSequence(1), 5, np.full((12, 2), 1.5), 4)
     assert goals.shape == (5, 12, 2) and goals.dtype == np.int8
     assert tiebreak.shape == (5, 4)
+
+
+def test_process_batch_matches_baseline_simulation():
+    inputs = small_inputs()
+    seed = np.random.SeedSequence(5)
+    goals, tiebreak = generate_batch(seed, 7, inputs["rates"], len(inputs["teams"]))
+    assert process_batch(goals, tiebreak, inputs) == simulate_batch(seed, 7, inputs)
