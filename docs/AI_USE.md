@@ -40,12 +40,6 @@ Record future AI assistance, verification, and corrections as the project develo
 - Assistance: helped write and proposed draft options for weak_pool.sbatch and weak_summary.py which were tested and reviewed by me alongside Claude's suggestions
 - I chose the experiment settings with the group plan (312,500 seasons per worker, 1–32 workers, 5 repeats), ran the jobs, reviewed the scripts and interpreted.
 
-## 13 December 2026 — Person D job-array preparation (Isabella Lizarraga)
-- Tool: ChatGPT (OpenAI), GitHub integration.
-- Assistance: drafted the full-size job-array execution and verification guide, a helper to summarize saved Slurm accounting timestamps, synthetic-data unit tests, and reproducibility instructions in the README files.
-- Existing `src/array_task.py` and `slurm/array_test.sbatch` were kept unchanged; this entry does not claim that ChatGPT ran any cluster experiments or produced measured results.
-- Verification: synthetic test code was prepared; cluster execution, full project test suite and human review remain pending. Record real Slurm job IDs, checks and timings after execution.
-
 ## 13 December 2026 — Person D job-array execution and analysis (Isabella Lizárraga)
 
 - Tool: ChatGPT (OpenAI).
