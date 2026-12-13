@@ -158,6 +158,12 @@ Time outside the parallel part (Python start, loading, writing, pool start-up) s
 
 Raw data: `results/weak_pool/job-44884/` (`weak.csv`, `weak_summary.csv`), plot `results/plots/weak_scaling.png`.
 
+Job arrays at 10,000,000 seasons, 4 tasks with at most 3 at once (`--array=0-3%3`), 5 submissions
+(jobs 45176, 45186, 45198, 45203, 45207): median 319 s from submission to the last task
+(316–321 s); each task ≈ 160 s for 2.5M seasons. All 5 merged results equal the baseline.
+Raw data: `results/array/job-<jobid>/`, summary `results/array/person_d_summary.csv`.
+`python -m src.compare_counts`: 58 runs compared with a baseline of the same size, all identical.
+
 Vectorized vs baseline, 10,000,000 seasons, Slurm job 45119 (node `fortran`), 5 pairs in one job:
 baseline 629.9 s, vectorized 315.3 s, so a **2.0× speedup on one core**, with identical counts in all 5 pairs.
 Direct timing (no profiler): goal generation is about 23% of the simulation time and the Python loop about 77%.
