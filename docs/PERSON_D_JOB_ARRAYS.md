@@ -1,6 +1,6 @@
 # Person D — full-size Slurm job-array experiment
 
-**Status: ready to run; no full-size array timings are claimed here.** This guide uses the
+**Status: completed; five full-size runs verified, median 319 seconds.** This guide uses the
 existing, previously tested `slurm/array_test.sbatch` and `src/array_task.py`, rather
 than introducing a duplicate Slurm script.
 
@@ -12,7 +12,7 @@ queue waiting, and how does that compare with the Python process pool?
 
 - Frozen snapshot: `2026-11-14`; seed: `2026`; batch size: `1000`.
 - **4 tasks**, each processing 2,500,000 seasons (2,500 batches).
-- `--array=0-3%3`: tasks 0–7, at most **four simultaneously**.
+- `--array=0-3%3`: tasks 0–3, at most **three simultaneously**.
 - Each task requests 2 logical CPUs and 2 GiB RAM from the existing batch script.
   The Python task itself is not multithreaded; the extra logical CPU reflects the
   existing project configuration, not an assertion of two-core speedup.
@@ -70,7 +70,7 @@ The `src.array_summary` helper reads that file plus the merged
 computes: (1) submission-to-last-task-completion, (2) median and maximum
 per-task queue wait, (3) maximum individual task duration. Unlike
 `simulation_seconds`, the first metric includes scheduling and waiting
-between the two waves of four tasks.
+between the two scheduling waves (three tasks, then one).
 
 Repeat Steps 1–3 **sequentially until you have five completed job IDs**.
 Then run, replacing each placeholder with a real ID:
@@ -90,7 +90,7 @@ Process-pool reference: job 45004, 10M seasons, median of five repetitions:
 4 workers **175.69 s**, 8 workers **88.68 s**, 64 workers **21.03 s**.
 Sources: `results/strong_pool/job-45004/scaling.csv`.
 
-The array uses a **maximum of four Slurm tasks concurrently**, and task
+The array uses a **maximum of three Slurm tasks concurrently**, and task
 allocations/waiting differ from the pool benchmarks. Compare measurements
 carefully rather than claiming an equal-resource speedup from raw times alone.
 

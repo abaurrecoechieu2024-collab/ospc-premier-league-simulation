@@ -104,7 +104,7 @@ write `batch_timings.csv` (one row per batch: worker PID, batch time, completion
 | Baseline vs vectorized, 5 repetitions each, same job | `sbatch slurm/vectorized.sbatch` (10,000,000 seasons; `SEASONS=... REPETITIONS=...` to change) | 1 CPU, ~80 min | `results/vectorized-<jobid>.out`, `results/vectorized/job-<jobid>/comparison.csv` |
 | Weak scaling: 312,500 seasons per worker, 1–32 workers, 5 repetitions | `sbatch slurm/weak_pool.sbatch` (`SEASONS_PER_WORKER=2000 REPEATS=1` for a quick check) | **64 CPUs**, ~11 min | `results/weak-pool-<jobid>.out`, `results/weak_pool/job-<jobid>/weak.csv`, `weak_summary.csv` | 
 | Job array, 4 tasks | `sbatch slurm/array_test.sbatch` (100,000 seasons; `SEASONS=...` to change) | 4 jobs × 2 CPUs | `results/array/array-<jobid>_<task>.out`, `results/array/job-<jobid>/` |
-| Person D full-size job-array benchmark, 8 tasks × 5 sequential submissions | `sbatch --array=0-7%4 --export=ALL,SEASONS=10000000 slurm/array_test.sbatch` | Up to 4 array tasks at once × 2 logical CPUs, 10M seasons per submission | `results/array/job-<jobid>/`, see [Person D guide](docs/PERSON_D_JOB_ARRAYS.md) |
+| Person D full-size job-array benchmark, 4 tasks × 5 sequential submissions | `sbatch --array=0-3%3 --export=ALL,SEASONS=10000000 slurm/array_test.sbatch` | Up to 3 array tasks at once × 2 logical CPUs, 10M seasons per submission | `results/array/job-<jobid>/`, see [Person D guide](docs/PERSON_D_JOB_ARRAYS.md) |
 
 For Person D's 10M array experiment, including five sequential repetitions, Slurm queue
 measurement and reproducible summary analysis, follow
