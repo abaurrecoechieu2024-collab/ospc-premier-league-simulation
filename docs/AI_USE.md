@@ -30,12 +30,17 @@ Record future AI assistance, verification, and corrections as the project develo
 - Verification: Checked the results using Slurm job 30371 data, reviewed profiling from job 30261, and verified the notebook outputs.
 - Human review: Reviewed the analysis and corrected the explanations based on group feedback.
 
+## 11 Dec 2026 - Weak scaling (Anarella Furoiani)
+- Tool: Claude 
+- Assistance: helped write and proposed draft options for weak_pool.sbatch and weak_summary.py which were tested and reviewed by me alongside Claude's suggestions
+- I chose the experiment settings with the group plan (312,500 seasons per worker, 1–32 workers, 5 repeats), ran the jobs, reviewed the scripts and interpreted. 
+
 ## 12 December 2026 - README and agent rules (Ana Beatriz Aurrecoechea)
 - Tool: Claude (Anthropic).
 - Assistance: rewrote the root README from the code and Slurm scripts on `main`; added `slurm/quick_test.sbatch`, `AGENTS.md` and `CLAUDE.md` (rule: update the README whenever code, commands or results change); refreshed `slurm/README.md` and `results/README.md`.
 - Verification: 36 tests and the quick test (baseline, pool and array counts identical) passed locally; the fresh-clone run on the cluster is done by Ana.
 
-## 11 Dec 2026 - Weak scaling (Anarella Furoiani)
-- Tool: Claude 
-- Assistance: helped write and proposed draft options for weak_pool.sbatch and weak_summary.py which were tested and reviewed by me alongside Claude's suggestions
-- I chose the experiment settings with the group plan (312,500 seasons per worker, 1–32 workers, 5 repeats), ran the jobs, reviewed the scripts and interpreted. 
+## 12 December 2026 - Counts check (Theodor-Gabriel David)
+- Tool: Claude (Anthropic).
+- Assistance: drafted `src/compare_counts.py` and `tests/test_compare_counts.py` from my specification (find every counts.csv, compare each run with the baseline of the same size, save a summary table, fail if any run differs).
+- Verification: I ran the tests (50 passed) and the check on all results in the course container (53 runs equal to the baseline, 25 weak-scaling runs without a baseline of the same size); I reviewed the code and the summary table.

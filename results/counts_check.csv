@@ -1,0 +1,79 @@
+path,version,workers,slurm_job_id,seasons,baseline,equal
+results/array/baseline-100k/counts.csv,baseline,1,30186,100000,results/array/baseline-100k/counts.csv,True
+results/profile/job-30261/run/counts.csv,baseline,1,30261,200000,results/profile/job-30261/run/counts.csv,True
+results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,baseline,1,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-1/repeat-2/output/counts.csv,baseline,1,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-1/repeat-3/output/counts.csv,baseline,1,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-1/repeat-4/output/counts.csv,baseline,1,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-1/repeat-5/output/counts.csv,baseline,1,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-16/repeat-1/output/counts.csv,pool,16,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-16/repeat-2/output/counts.csv,pool,16,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-16/repeat-3/output/counts.csv,pool,16,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-16/repeat-4/output/counts.csv,pool,16,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-16/repeat-5/output/counts.csv,pool,16,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-2/repeat-1/output/counts.csv,pool,2,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-2/repeat-2/output/counts.csv,pool,2,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-2/repeat-3/output/counts.csv,pool,2,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-2/repeat-4/output/counts.csv,pool,2,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-2/repeat-5/output/counts.csv,pool,2,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-32/repeat-1/output/counts.csv,pool,32,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-32/repeat-2/output/counts.csv,pool,32,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-32/repeat-3/output/counts.csv,pool,32,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-32/repeat-4/output/counts.csv,pool,32,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-32/repeat-5/output/counts.csv,pool,32,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-4/repeat-1/output/counts.csv,pool,4,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-4/repeat-2/output/counts.csv,pool,4,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-4/repeat-3/output/counts.csv,pool,4,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-4/repeat-4/output/counts.csv,pool,4,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-4/repeat-5/output/counts.csv,pool,4,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-64/repeat-1/output/counts.csv,pool,64,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-64/repeat-2/output/counts.csv,pool,64,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-64/repeat-3/output/counts.csv,pool,64,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-64/repeat-4/output/counts.csv,pool,64,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-64/repeat-5/output/counts.csv,pool,64,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-8/repeat-1/output/counts.csv,pool,8,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-8/repeat-2/output/counts.csv,pool,8,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-8/repeat-3/output/counts.csv,pool,8,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-8/repeat-4/output/counts.csv,pool,8,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/strong_pool/job-45004/workers-8/repeat-5/output/counts.csv,pool,8,45004,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/vectorized/job-45119/baseline/repeat-1/output/counts.csv,baseline,1,45119,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/vectorized/job-45119/baseline/repeat-2/output/counts.csv,baseline,1,45119,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/vectorized/job-45119/baseline/repeat-3/output/counts.csv,baseline,1,45119,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/vectorized/job-45119/baseline/repeat-4/output/counts.csv,baseline,1,45119,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/vectorized/job-45119/baseline/repeat-5/output/counts.csv,baseline,1,45119,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/vectorized/job-45119/vectorized/repeat-1/output/counts.csv,vectorized,1,45119,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/vectorized/job-45119/vectorized/repeat-2/output/counts.csv,vectorized,1,45119,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/vectorized/job-45119/vectorized/repeat-3/output/counts.csv,vectorized,1,45119,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/vectorized/job-45119/vectorized/repeat-4/output/counts.csv,vectorized,1,45119,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/vectorized/job-45119/vectorized/repeat-5/output/counts.csv,vectorized,1,45119,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/weak_pool/job-44884/workers-1/repeat-1/output/counts.csv,pool,1,44884,312500,,no baseline of this size
+results/weak_pool/job-44884/workers-1/repeat-2/output/counts.csv,pool,1,44884,312500,,no baseline of this size
+results/weak_pool/job-44884/workers-1/repeat-3/output/counts.csv,pool,1,44884,312500,,no baseline of this size
+results/weak_pool/job-44884/workers-1/repeat-4/output/counts.csv,pool,1,44884,312500,,no baseline of this size
+results/weak_pool/job-44884/workers-1/repeat-5/output/counts.csv,pool,1,44884,312500,,no baseline of this size
+results/weak_pool/job-44884/workers-16/repeat-1/output/counts.csv,pool,16,44884,5000000,,no baseline of this size
+results/weak_pool/job-44884/workers-16/repeat-2/output/counts.csv,pool,16,44884,5000000,,no baseline of this size
+results/weak_pool/job-44884/workers-16/repeat-3/output/counts.csv,pool,16,44884,5000000,,no baseline of this size
+results/weak_pool/job-44884/workers-16/repeat-4/output/counts.csv,pool,16,44884,5000000,,no baseline of this size
+results/weak_pool/job-44884/workers-16/repeat-5/output/counts.csv,pool,16,44884,5000000,,no baseline of this size
+results/weak_pool/job-44884/workers-2/repeat-1/output/counts.csv,pool,2,44884,625000,,no baseline of this size
+results/weak_pool/job-44884/workers-2/repeat-2/output/counts.csv,pool,2,44884,625000,,no baseline of this size
+results/weak_pool/job-44884/workers-2/repeat-3/output/counts.csv,pool,2,44884,625000,,no baseline of this size
+results/weak_pool/job-44884/workers-2/repeat-4/output/counts.csv,pool,2,44884,625000,,no baseline of this size
+results/weak_pool/job-44884/workers-2/repeat-5/output/counts.csv,pool,2,44884,625000,,no baseline of this size
+results/weak_pool/job-44884/workers-32/repeat-1/output/counts.csv,pool,32,44884,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/weak_pool/job-44884/workers-32/repeat-2/output/counts.csv,pool,32,44884,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/weak_pool/job-44884/workers-32/repeat-3/output/counts.csv,pool,32,44884,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/weak_pool/job-44884/workers-32/repeat-4/output/counts.csv,pool,32,44884,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/weak_pool/job-44884/workers-32/repeat-5/output/counts.csv,pool,32,44884,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/weak_pool/job-44884/workers-4/repeat-1/output/counts.csv,pool,4,44884,1250000,,no baseline of this size
+results/weak_pool/job-44884/workers-4/repeat-2/output/counts.csv,pool,4,44884,1250000,,no baseline of this size
+results/weak_pool/job-44884/workers-4/repeat-3/output/counts.csv,pool,4,44884,1250000,,no baseline of this size
+results/weak_pool/job-44884/workers-4/repeat-4/output/counts.csv,pool,4,44884,1250000,,no baseline of this size
+results/weak_pool/job-44884/workers-4/repeat-5/output/counts.csv,pool,4,44884,1250000,,no baseline of this size
+results/weak_pool/job-44884/workers-8/repeat-1/output/counts.csv,pool,8,44884,2500000,,no baseline of this size
+results/weak_pool/job-44884/workers-8/repeat-2/output/counts.csv,pool,8,44884,2500000,,no baseline of this size
+results/weak_pool/job-44884/workers-8/repeat-3/output/counts.csv,pool,8,44884,2500000,,no baseline of this size
+results/weak_pool/job-44884/workers-8/repeat-4/output/counts.csv,pool,8,44884,2500000,,no baseline of this size
+results/weak_pool/job-44884/workers-8/repeat-5/output/counts.csv,pool,8,44884,2500000,,no baseline of this size
+results/array/job-30256/counts_merged.csv,array,,,100000,results/array/baseline-100k/counts.csv,True
