@@ -45,3 +45,12 @@ Record future AI assistance, verification, and corrections as the project develo
 - Assistance: drafted the full-size job-array execution and verification guide, a helper to summarize saved Slurm accounting timestamps, synthetic-data unit tests, and reproducibility instructions in the README files.
 - Existing `src/array_task.py` and `slurm/array_test.sbatch` were kept unchanged; this entry does not claim that ChatGPT ran any cluster experiments or produced measured results.
 - Verification: synthetic test code was prepared; cluster execution, full project test suite and human review remain pending. Record real Slurm job IDs, checks and timings after execution.
+
+## 13 December 2026 — Person D job-array execution and analysis (Isabella Lizárraga)
+
+- Tool: ChatGPT (OpenAI).
+- Assistance: ChatGPT provided step-by-step guidance for executing Slurm job arrays, checking job status, verifying results, calculating timing summaries, using Git, and drafting the measured-results section of docs/PERSON_D_JOB_ARRAYS.md.
+- Experiments: I personally submitted five Slurm job arrays (45176, 45186, 45198, 45203, 45207), each using four tasks with at most three running simultaneously.
+- Verification: I checked that all tasks completed successfully and that all five merged simulations matched the baseline for 10,000,000 seasons per team.
+- Results: Completion times were 319, 316, 319, 321, and 320 seconds, giving a median of 319 seconds.
+- Human review: I executed the commands on the university cluster and reviewed the resulting outputs. ChatGPT did not execute the experiments. The measured-results report paragraph was drafted with ChatGPT assistance.

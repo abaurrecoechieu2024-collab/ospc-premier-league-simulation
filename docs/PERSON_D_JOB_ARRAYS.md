@@ -11,8 +11,8 @@ and reproduce the sequential result? How long does the full array take including
 queue waiting, and how does that compare with the Python process pool?
 
 - Frozen snapshot: `2026-11-14`; seed: `2026`; batch size: `1000`.
-- **8 tasks**, each processing 1,250,000 seasons (1,250 batches).
-- `--array=0-7%4`: tasks 0–7, at most **four simultaneously**.
+- **4 tasks**, each processing 2,500,000 seasons (2,500 batches).
+- `--array=0-3%3`: tasks 0–7, at most **four simultaneously**.
 - Each task requests 2 logical CPUs and 2 GiB RAM from the existing batch script.
   The Python task itself is not multithreaded; the extra logical CPU reflects the
   existing project configuration, not an assertion of two-core speedup.
@@ -30,7 +30,7 @@ git pull --rebase
 export PATH=/data/software/envs/ospc/bin:$PATH
 squeue -u "$USER"
 mkdir -p results/array
-sbatch --array=0-7%4 --export=ALL,SEASONS=10000000 slurm/array_test.sbatch
+sbatch --array=0-3%3 --export=ALL,SEASONS=10000000 slurm/array_test.sbatch
 ```
 
 Write down the actual job ID printed by `sbatch`, then coordinate with your team:
@@ -40,7 +40,7 @@ resubmit repeatedly**; confirm the group's current jobs first.
 ## Step 2 — Check completion and correctness
 
 Replace `12345` with the job ID returned by Slurm; these commands must be run
-**only after all eight array tasks have completed**:
+**only after all four array tasks have completed**:
 
 ```bash
 JOB=12345
@@ -50,7 +50,7 @@ python -m src.merge_array --folder "results/array/job-$JOB" \
   --baseline results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv
 ```
 
-Expected: **`8 tasks merged`**, **`seasons per team: 10,000,000`** and
+Expected: **`4 tasks merged`**, **`seasons per team: 10,000,000`** and
 **`EQUAL to the baseline`**. This baseline path is the group's committed,
 10-million-season sequential run from job 45004, which used the same date,
 batch size and seed. If task count, seasons or equality differs, investigate
@@ -106,21 +106,15 @@ carefully rather than claiming an equal-resource speedup from raw times alone.
 4. Explain when arrays are useful: independent parameter sweeps or batch jobs;
    contrast with one coordinated Python pool inside a Slurm allocation.
 
-**150-word report contribution — fill in measured values before submitting:**
+**150-word report contribution - measured results:**
 
-> We evaluated Slurm job arrays as a second way to parallelize the Premier
-> League Monte Carlo simulation. An eight-task array split 10,000,000 seasons
-> into disjoint seeded batches. Slurm scheduled at most four tasks at once;
-> each task wrote its own counts and timing file. We merged the results and
-> checked them against the sequential baseline with identical input, batch
-> size and seed. [Report whether all repetitions matched.] Across five
-> submitted arrays, median submission-to-completion time was [MEASURED] s,
-> and median task queue wait was [MEASURED] s. Our process-pool reference
-> took 175.69 s with four workers, but the configurations are not identical
-> resource allocations, so this is not a controlled speedup estimate. Arrays
-> help schedule independent workloads without writing a single coordinating
-> Python process pool; however, queue delays, repeated startup and merging
-> must be included when discussing their end-to-end performance.
+> We evaluated Slurm job arrays for the Premier League Monte Carlo simulation. Each run launched four independently scheduled tasks (`--array=0-3%3`), allowing at most three concurrent tasks. Each task processed 2,500 disjoint batches; together they simulated 10,000,000 seasons per team.
+>
+> We merged task outputs and confirmed exact equality with the sequential baseline in all five runs (jobs 45176, 45186, 45198, 45203, and 45207). Submission-to-completion times were 319, 316, 319, 321, and 320 seconds, giving a **median of 319 seconds**.
+>
+> Median task queue wait was 0 seconds, although the fourth task had to wait for an available slot. The first run's maximum queue wait was 159 seconds. This two-wave scheduling increased completion time.
+>
+> The four-worker process-pool reference took 175.69 seconds, but differing resource allocations prevent a controlled speedup comparison. Job arrays are useful for independent workloads, although scheduling, startup, and merging overhead affect end-to-end performance.
 
 ## Step 5 — Share actual results
 
