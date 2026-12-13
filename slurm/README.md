@@ -12,5 +12,6 @@ Most take a `SEASONS=<n>` override, e.g. `SEASONS=200000 sbatch slurm/baseline.s
 | `profile.sbatch` | cProfile and line_profiler of the baseline | 2 CPUs, 20 min |
 | `strong_pool.sbatch` | tests, then baseline (1 worker) and pool (2–64 workers), 5 repetitions, 10,000,000 seasons | 64 CPUs, 3 h |
 | `array_test.sbatch` | 4-task job array (default 100,000 seasons); merge with `python -m src.merge_array` | 4 × 2 CPUs, 10 min |
+| Same `array_test.sbatch` for Person D's full-size experiment | `sbatch --array=0-3%3 --export=ALL,SEASONS=10000000 slurm/array_test.sbatch`; merge and summarize as in [`docs/PERSON_D_JOB_ARRAYS.md`](../docs/PERSON_D_JOB_ARRAYS.md) | 4 tasks × 2 logical CPUs, at most 3 concurrent; 10M seasons |
 
 Limits per account: 64 CPUs, 4 running and 8 submitted jobs; each array task counts as one job.

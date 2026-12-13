@@ -2,6 +2,28 @@
 
 See `members/README.md` for the rules and the entry template. Newest entry first.
 
+### 2026-12-13: Slurm job-array benchmark (five repetitions)
+- **Question:** Can Slurm job arrays correctly simulate 10 million Premier League seasons per team, and what is their end-to-end completion time?
+- **Setup:** University cluster, node fortran, CPU partition, snapshot 2026-11-14, seed 2026. Four independent array tasks, at most three concurrent, 2 CPUs per task. Each task processed 2,500 batches.
+- **Command:** `sbatch --array=0-3%3 --export=ALL,SEASONS=10000000 slurm/array_test.sbatch`
+- **Verification:** Used the course Python environment with `python -m src.merge_array` to compare each merged output against `results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv`.
+- **Results:** All five runs completed successfully and matched the baseline exactly.
+
+| Job ID | Completion time (s) |
+|---|---:|
+| 45176 | 319 |
+| 45186 | 316 |
+| 45198 | 319 |
+| 45203 | 321 |
+| 45207 | 320 |
+| **Median** | **319** |
+
+- **Queue wait:** Median task queue wait was 0 seconds in each repetition. The maximum queue wait in job 45176 was 159 seconds.
+- **Output:** `results/array/person_d_summary.csv`; individual task results and accounting records were saved under `results/array/job-<ID>/`.
+- **Issue resolved:** The default Python environment lacked pandas for merging; the course Python environment worked.
+- **Conclusion:** Slurm arrays produced correct, reproducible results. With at most three concurrent tasks, the fourth task had to wait for a slot. The 319-second median includes scheduling and execution, so it should not be compared as a controlled speedup against a process pool with different resources.
+- **AI assistance:** ChatGPT helped guide execution, verification, timing analysis, and documentation. I ran and checked the experiments myself.
+
 ### 2026-11-15: Process-pool strong scaling on the cluster (job 30371)
 - **Question:** How does running time change when the fixed simulation workload is split among 1, 2, 4, 8, 16, and 32 workers?
 - **Setup:** `haskell` cluster node, Premier League snapshot `--as-of 2026-11-14` (280 remaining matches), process-pool implementation, 2,000,000 seasons per run, batch size 1,000, seed 2026, five repetitions per worker configuration, `OMP_NUM_THREADS=1`; code revision `f6b012e`. Allocated **62 logical CPUs** (not the planned 64), because the 2-CPU JupyterHub interactive job plus 64 would exceed the student QoS 64-CPU per-user limit.

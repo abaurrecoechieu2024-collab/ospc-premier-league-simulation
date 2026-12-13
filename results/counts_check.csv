@@ -77,3 +77,8 @@ results/weak_pool/job-44884/workers-8/repeat-3/output/counts.csv,pool,8,44884,25
 results/weak_pool/job-44884/workers-8/repeat-4/output/counts.csv,pool,8,44884,2500000,,no baseline of this size
 results/weak_pool/job-44884/workers-8/repeat-5/output/counts.csv,pool,8,44884,2500000,,no baseline of this size
 results/array/job-30256/counts_merged.csv,array,,,100000,results/array/baseline-100k/counts.csv,True
+results/array/job-45176/counts_merged.csv,array,,,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/array/job-45186/counts_merged.csv,array,,,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/array/job-45198/counts_merged.csv,array,,,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/array/job-45203/counts_merged.csv,array,,,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True
+results/array/job-45207/counts_merged.csv,array,,,10000000,results/strong_pool/job-45004/workers-1/repeat-1/output/counts.csv,True

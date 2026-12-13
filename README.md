@@ -106,6 +106,14 @@ write `batch_timings.csv` (one row per batch: worker PID, batch time, completion
 | Job array, 4 tasks | `sbatch slurm/array_test.sbatch` (100,000 seasons; `SEASONS=...` to change) | 4 jobs × 2 CPUs | `results/array/array-<jobid>_<task>.out`, `results/array/job-<jobid>/` |
 | Counts check: every run vs the baseline of the same size | `python -m src.compare_counts` (searches `results/`) | 1 CPU, a few seconds | `results/counts_check.csv`; exits with an error if any run differs |
 
+| Person D full-size job-array benchmark, 4 tasks × 5 sequential submissions | `sbatch --array=0-3%3 --export=ALL,SEASONS=10000000 slurm/array_test.sbatch` | Up to 3 array tasks at once × 2 logical CPUs, 10M seasons per submission | `results/array/job-<jobid>/`, see [Person D guide](docs/PERSON_D_JOB_ARRAYS.md) |
+
+For Person D's 10M array experiment, including five sequential repetitions, Slurm queue
+measurement and reproducible summary analysis, follow
+[docs/PERSON_D_JOB_ARRAYS.md](docs/PERSON_D_JOB_ARRAYS.md); the existing
+`src/array_summary.py` helper summarizes **actual completed jobs**, not estimated times.
+
+
 After a job array finishes, merge its counts and compare them with a baseline run **of the
 same `--seasons`** (exits with an error if they differ):
 
