@@ -1,6 +1,16 @@
 # Experiments and measurements: Theodor-Gabriel David
 See `members/README.md` for the rules and the entry template. Newest entry first.
 
+### 2026-12-13: Counts check re-run with the job arrays at 10M
+- **Question:** do Person D's five job arrays at 10M seasons also match the baseline exactly?
+- **Setup:** course container (laptop), on the merged `main` with Person D's raw results (jobs 45176, 45186, 45198, 45203, 45207).
+- **Command:** `python -m src.compare_counts` (output: `results/counts_check.csv`)
+- **Result:** 83 runs found; 58 compared with a baseline of the same size, **all identical**:
+  10 baselines, 35 pool runs, 5 vectorized, 6 job arrays (5 at 10M, 1 at 100,000 seasons).
+  53 tests pass.
+- **Conclusion:** all four versions (baseline, pool, vectorized, job arrays) give exactly the
+  same answer at full size; the slides' 58/58 is confirmed by the repository.
+
 ### 2026-12-13: Counts check across all saved runs
 - **Question:** do all versions (baseline, pool, vectorized, job arrays) give exactly the same answer?
 - **Setup:** course container (laptop), run on the cluster results already in `results/`; each run is compared with a baseline run of the same number of seasons.
