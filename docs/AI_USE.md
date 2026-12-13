@@ -40,7 +40,19 @@ Record future AI assistance, verification, and corrections as the project develo
 - Assistance: rewrote the root README from the code and Slurm scripts on `main`; added `slurm/quick_test.sbatch`, `AGENTS.md` and `CLAUDE.md` (rule: update the README whenever code, commands or results change); refreshed `slurm/README.md` and `results/README.md`.
 - Verification: 36 tests and the quick test (baseline, pool and array counts identical) passed locally; the fresh-clone run on the cluster is done by Ana.
 
+
 ## 12 December 2026 - Counts check (Theodor-Gabriel David)
 - Tool: Claude (Anthropic).
 - Assistance: drafted `src/compare_counts.py` and `tests/test_compare_counts.py` from my specification (find every counts.csv, compare each run with the baseline of the same size, save a summary table, fail if any run differs).
 - Verification: I ran the tests (50 passed) and the check on all results in the course container (53 runs equal to the baseline, 25 weak-scaling runs without a baseline of the same size); I reviewed the code and the summary table.
+
+
+## 13 December 2026 — Person D job-array execution and analysis (Isabella Lizárraga)
+
+- Tool: ChatGPT (OpenAI).
+- Assistance: ChatGPT provided step-by-step guidance for executing Slurm job arrays, checking job status, verifying results, calculating timing summaries, using Git, and drafting the measured-results section of docs/PERSON_D_JOB_ARRAYS.md.
+- Experiments: I personally submitted five Slurm job arrays (45176, 45186, 45198, 45203, 45207), each using four tasks with at most three running simultaneously.
+- Verification: I checked that all tasks completed successfully and that all five merged simulations matched the baseline for 10,000,000 seasons per team.
+- Results: Completion times were 319, 316, 319, 321, and 320 seconds, giving a median of 319 seconds.
+- Human review: I executed the commands on the university cluster and reviewed the resulting outputs. ChatGPT did not execute the experiments. The measured-results report paragraph was drafted with ChatGPT assistance.
+

@@ -1,0 +1,2 @@
+task_id,n_tasks,batches,seasons,loading_seconds,fitting_seconds,simulation_seconds,node,node_load,slurm_job_id,array_job_id,date
+2,4,2500,2500000,0.04453147388994694,0.006001710891723633,155.56602598167956,fortran,30.94775390625,45179,45176,2026-12-13T01:14:34
