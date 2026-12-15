@@ -54,7 +54,7 @@ matplotlib, line_profiler); we add no packages.
 in the repository (`data/raw/`), so no download is needed.
 
 ## Quick test (under 5 minutes)
-Runs the 36 tests, then 20,000 seasons with the baseline, the pool (4 workers) and the four
+Runs the test suite (53 tests), then 20,000 seasons with the baseline, the pool (4 workers) and the four
 job-array tasks, and checks that all three give identical counts. It takes about 10 seconds
 of computing.
 
@@ -131,20 +131,37 @@ group, and stop your JupyterLab session (File → Hub Control Panel → Stop My 
 also uses 2 CPUs of the account.
 
 ## Results so far
+All figures for the slides and the report are drawn by `notebooks/scaling.ipynb` from the
+saved result files below and written to `results/plots/`: `fig1_speedup.png`,
+`fig2_amdahl.png`, `fig3_breakdown_32.png`, `fig4_weak_scaling.png`, `fig5_vectorized.png`,
+`fig6_arrays_vs_pool.png`, and `strong_scaling.png` (earlier 2,000,000-season job 30371).
+It only reads CSV files and takes a few seconds. To redraw them, open the notebook from the
+`notebooks/` folder in JupyterLab with the OSPC kernel and choose *Run → Run All Cells*, or in
+the JupyterLab terminal (not the login node):
+
+```bash
+export PATH=/data/software/envs/ospc/bin:$PATH
+cd notebooks && jupyter nbconvert --to notebook --execute --inplace scaling.ipynb
+```
+
 Strong scaling, 10,000,000 seasons, Slurm job 45004 (node `julia`), median of 5 repetitions.
 All 35 runs produced the same `counts.csv`.
 
 | Workers | 1 (baseline) | 2 | 4 | 8 | 16 | 32 | 64 |
 |---|---|---|---|---|---|---|---|
-| Median time (s) | 697.5 | 352.8 | 176.2 | 88.6 | 47.1 | 28.1 | 21.4 |
-| Speedup | 1.0 | 2.0 | 4.0 | 7.9 | 14.8 | 24.8 | 32.6 |
-| Efficiency | 100% | 99% | 99% | 98% | 92% | 78% | 51% |
+| Median time (s) | 697.4 | 351.3 | 175.7 | 88.7 | 46.7 | 27.7 | 21.0 |
+| Speedup | 1.0 | 2.0 | 4.0 | 7.9 | 14.9 | 25.2 | 33.2 |
+| Efficiency | 100% | 99% | 99% | 98% | 93% | 79% | 52% |
 
 Raw data: `results/strong_pool/job-45004/` (`scaling.csv`, per-batch timings in
-`batch_analysis.csv`, `batch_summary.csv`). Earlier 2,000,000-season run: job 30371
-(`results/strong_pool/job-30371/`), analysed in `notebooks/scaling.ipynb`, which also draws
-`results/plots/strong_scaling.png` (open it with the OSPC kernel from the `notebooks/`
-folder and run all cells; change the CSV path in the first cell to plot another job).
+`workers-*/repeat-*/output/batch_timings.csv`, summaries in `batch_analysis.csv` and
+`batch_summary.csv`; `strong_scaling_summary.csv` gives means, the table above gives medians).
+At 32 workers the median run takes 27.7 s instead of the ideal 21.8 s: 5.1 s come from slower
+batches (mean batch 85.8 ms vs 70.0 ms at 2 workers), 0.17 s from handing out batches and
+waiting at the end, and 0.66 s from the part outside the pool (figure 3). Amdahl's law fitted
+on 2–8 workers gives a serial fraction of 0.33% (0.73% if fitted on 2–64 workers, which also
+absorbs contention; figure 2). Earlier 2,000,000-season run on 31 physical cores: job 30371
+(`results/strong_pool/job-30371/`), kept as an observation.
 Job arrays at 100,000 seasons (job 30256) give counts identical to the baseline
 (`results/array/job-30256/`). Profiling: `results/profile/job-30261/`.
 
@@ -159,8 +176,10 @@ Time outside the parallel part (Python start, loading, writing, pool start-up) s
 Raw data: `results/weak_pool/job-44884/` (`weak.csv`, `weak_summary.csv`), plot `results/plots/weak_scaling.png`.
 
 Job arrays at 10,000,000 seasons, 4 tasks with at most 3 at once (`--array=0-3%3`), 5 submissions
-(jobs 45176, 45186, 45198, 45203, 45207): median 319 s from submission to the last task
+(jobs 45176, 45186, 45198, 45203, 45207, node `fortran`): median 319 s from submission to the last task
 (316–321 s); each task ≈ 160 s for 2.5M seasons. All 5 merged results equal the baseline.
+For comparison, the pool with 4 workers in one job takes 175.7 s (job 45004, node `julia`):
+with `%3` the fourth task waits for a free slot, so the array needs about two task lengths (figure 6).
 Raw data: `results/array/job-<jobid>/`, summary `results/array/person_d_summary.csv`.
 `python -m src.compare_counts`: 58 runs compared with a baseline of the same size, all identical.
 
